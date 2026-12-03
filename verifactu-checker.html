@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="es" data-site="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verificador Verifactu y Facturae: QR, huella y plazos 2027-2029 | Cifra Lab</title>
+<meta name="description" content="Comprueba gratis una factura Facturae 3.2 o un registro de facturación Verifactu: NIF, número y fecha, cuota e importe, huella SHA-256 encadenada y URL del QR tributario. Además, tu fecha exacta: factura electrónica B2B en octubre de 2027 u octubre de 2028, y Verifactu antes del 6 de octubre de 2028. Sin registro, en tu navegador.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/es-calc/verifactu-checker.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#0f4c81">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cifra Lab">
+<meta property="og:title" content="Verificador Verifactu y Facturae: QR, huella y plazos 2027-2029">
+<meta property="og:description" content="Comprueba NIF, huella SHA-256 y QR tributario de tu factura, y calcula tu fecha de obligación.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/es-calc/verifactu-checker.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c81'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%E2%82%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Verificador Verifactu y Facturae 2026",
+  "url":"https://jwrkh0943-ctrl.github.io/es-calc/verifactu-checker.html",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Cualquier navegador",
+  "browserRequirements":"JavaScript",
+  "inLanguage":"es-ES",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+  "description":"Comprueba una factura Facturae 3.2 o un registro de facturación Verifactu: campos obligatorios, huella SHA-256 encadenada y URL del QR tributario."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Cifra Lab","item":"https://jwrkh0943-ctrl.github.io/es-calc/"},
+    {"@type":"ListItem","position":2,"name":"Verificador Verifactu","item":"https://jwrkh0943-ctrl.github.io/es-calc/verifactu-checker.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Verifactu y Facturae son lo mismo?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Verifactu (Real Decreto 1007/2023) regula el software de facturación: cada factura genera un registro con huella SHA-256 encadenada y un QR tributario, y los sistemas VERI*FACTU los envían a la AEAT. Facturae 3.2 es el formato XML de la factura electrónica, obligatorio en el ámbito B2G y admitido entre empresas."}
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuándo me obliga Verifactu?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Tras el Real Decreto-ley 43/2026, todos los obligados (sociedades y autónomos) deben tener adaptado su sistema de facturación antes del 6 de octubre de 2028, la misma fecha que la factura electrónica B2B para quien factura hasta 8 millones de euros. Los fabricantes de software ya debían estar adaptados desde el 29 de julio de 2025."}
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué lleva el QR tributario?",
+      "acceptedAnswer": {"@type": "Answer", "text": "Una URL del servicio de cotejo de la AEAT con cuatro parámetros obligatorios: NIF del emisor, número de serie y número de factura (máximo 60 caracteres), fecha de expedición en formato DD-MM-AAAA e importe total con punto decimal. La huella no forma parte del QR. Debe medir entre 30x30 y 40x40 mm, con corrección de errores M, y llevar encima el texto «QR tributario»."}
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se sube mi factura a algún servidor?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. El XML se lee y se comprueba dentro de tu navegador; no se envía nada. No hay cuenta ni almacenamiento. Solo se carga la analítica anónima (Google Analytics 4) con IP anonimizada."}
+    }
+  ]
+}
+</script>
+<style>
+/* page-specific additions on top of styles.css */
+.checker-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+@media(max-width:900px){.checker-grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;min-width:0}
+.panel h2{font-size:16.5px;margin-bottom:4px}
+.panel .sub{font-size:12.8px;color:var(--sub);margin-bottom:12px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{border:1px solid var(--line-strong);background:var(--card);color:var(--sub);font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;cursor:pointer;font-family:inherit}
+.tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.drop{border:2px dashed var(--line-strong);border-radius:14px;background:var(--card-2);padding:18px 14px;text-align:center}
+.drop.over{border-color:var(--brand);background:var(--brand-soft)}
+.drop p{margin:0;font-size:13.2px;color:var(--sub)}
+.drop .big{font-size:24px;line-height:1.2}
+.mini-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+textarea{width:100%;min-height:150px;font-family:var(--num);font-size:12px;line-height:1.55;padding:12px;border:1px solid var(--line-strong);border-radius:12px;background:var(--card);color:var(--ink);resize:vertical}
+textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent)}
+.privacy{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--good);font-weight:700;margin-top:10px}
+.verdict{border-radius:14px;padding:13px 15px;background:var(--good-soft);border:1px solid color-mix(in srgb,var(--good) 25%,transparent)}
+.verdict.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}
+.verdict.err{background:#fdecea;border-color:#f0c4bf}
+.verdict .k{font-size:11px;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--sub);margin:0}
+.verdict .v{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:3px 0;line-height:1.3}
+.verdict.err .v{color:#a3231b}
+.verdict.warn .v{color:var(--warn)}
+.verdict p{margin:0;font-size:12.5px;color:var(--ink-2);line-height:1.55}
+.scoreline{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);margin:9px 0 0;gap:8px}
+.findings{margin-top:10px;max-height:340px;overflow:auto}
+.finding{display:grid;grid-template-columns:16px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+.finding:last-child{border-bottom:0}
+.finding .i{font-weight:800;text-align:center}
+.finding.err .i{color:#a3231b}
+.finding.warn .i{color:var(--warn)}
+.finding.ok .i{color:var(--good)}
+.finding.info .i{color:var(--brand)}
+.finding .t{font-weight:700;font-size:13px;color:var(--ink)}
+.finding .br{display:inline-block;font-size:10.5px;font-weight:750;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:1px 6px;margin-left:6px}
+.finding .d{font-size:12.4px;color:var(--sub);line-height:1.55}
+.finding .fix{display:block;margin-top:2px;font-size:12.4px;color:var(--ink-2)}
+.summary{margin-top:10px;border-top:1px solid var(--line);padding-top:6px}
+.srow{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:12.8px;color:var(--sub)}
+.srow b{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;word-break:break-word}
+.srow.total{border-top:1px dashed var(--line);margin-top:4px;padding-top:7px;font-weight:750;font-size:13.5px}
+.qrbox{margin-top:10px;background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12px;word-break:break-all}
+.qrbox code{font-family:var(--num);font-size:11.5px;color:var(--ink-2)}
+.qrbox .lbl{font-size:10.5px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:var(--sub);display:block;margin-bottom:3px}
+.month-table td:first-child{white-space:nowrap;font-weight:700}
+.month-table td{vertical-align:top}
+.flag{font-size:11px;font-weight:750;padding:1px 7px;border-radius:999px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.flag.now{background:var(--good-soft);color:var(--good)}
+.flag.soon{background:var(--warn-soft);color:var(--warn)}
+</style>
+</head>
+<body data-site="es">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">€</span><span class="full">Cifra Lab</span></a>
+    <nav class="nav" aria-label="Menú principal">
+      <a href="index.html">Inicio</a>
+      <a href="calculadora-autonomo.html">Autónomo</a>
+      <a href="calculadora-iva-margen.html">IVA y margen</a>
+      <a href="verifactu-checker.html" aria-current="page">Verifactu</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Verifactu · Facturae · calendario 2027-2029</span>
+    <h1>Tu factura, <span class="hl">antes de que la mire Hacienda</span>.</h1>
+    <p class="lede">
+      Una factura con la huella mal calculada o un QR incompleto es una factura que tu gestoría devuelve.
+      Pega aquí el XML de Facturae 3.2 o el registro de facturación de tu programa: verás los campos que faltan,
+      si los totales cuadran, si el QR tributario está bien construido y si la huella SHA-256 se puede recalcular.
+      Todo ocurre en tu navegador.
+    </p>
+    <div class="hero-meta">
+      <span>📅 Factura electrónica B2B: 6 oct. 2027 / 6 oct. 2028</span>
+      <span>🧾 Verifactu: antes del 6 oct. 2028</span>
+      <span>🔒 El archivo no se sube</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 style="margin-bottom:6px">Tu fecha, en dos respuestas</h2>
+    <p class="sub">Depende del volumen de operaciones y de si facturas como sociedad o como autónomo.</p>
+    <div class="panel" style="max-width:660px">
+      <div class="field">
+        <label for="vol">Volumen de operaciones del año anterior (IVA)</label>
+        <div class="input-row">
+          <select id="vol">
+            <option value="low" selected>Hasta 8 millones de euros</option>
+            <option value="high">Más de 8 millones de euros</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="who">Facturas como</label>
+        <div class="input-row">
+          <select id="who">
+            <option value="sl" selected>Sociedad (Impuesto sobre Sociedades)</option>
+            <option value="auto">Autónomo / persona física</option>
+          </select>
+        </div>
+      </div>
+      <div class="verdict" id="deadlineBox">
+        <p class="k">Factura electrónica obligatoria a partir del</p>
+        <p class="v" id="deadlineTitle">6 de octubre de 2028</p>
+        <p id="deadlineText">Debes poder emitir, remitir y recibir factura electrónica con otros empresarios. Tu sistema de facturación debe estar adaptado a Verifactu antes de la misma fecha.</p>
+      </div>
+      <p class="field-note" style="margin-top:9px">Fuente: Real Decreto 238/2026, Orden HAC/1028/2026 (plazos desde el 6 de octubre de 2026) y Real Decreto-ley 43/2026, de 24 de noviembre, que unifica Verifactu en el 6 de octubre de 2028.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 style="margin-bottom:6px">Comprobar un archivo</h2>
+    <p class="sub">Detecta solo si es una factura Facturae o un registro de facturación Verifactu. Para un PDF con Facturae incrustado, extrae antes el XML.</p>
+
+    <div class="checker-grid">
+      <div class="panel">
+        <div class="tabs" role="tablist" aria-label="Forma de entrada">
+          <button type="button" role="tab" aria-selected="true" data-tab="file">Archivo</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="paste">Pegar XML</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="demo">Ejemplo</button>
+        </div>
+
+        <div data-pane="file">
+          <div class="drop" id="drop">
+            <p class="big" aria-hidden="true">📄</p>
+            <p><b>Arrastra el XML aquí</b> o elige un archivo</p>
+            <div class="mini-actions"><button class="btn btn-ghost btn-sm" type="button" id="pick">Elegir archivo</button></div>
+            <p class="field-note" id="fileName">Ningún archivo seleccionado</p>
+            <input type="file" id="file" accept=".xml,.xsig,application/xml,text/xml" class="sr-only">
+          </div>
+        </div>
+
+        <div data-pane="paste" hidden>
+          <label class="sr-only" for="xmlIn">Contenido XML</label>
+          <textarea id="xmlIn" spellcheck="false" placeholder="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;&#10;&lt;fe:Facturae …&gt; o &lt;RegistroAlta&gt; …"></textarea>
+          <div style="margin-top:8px"><button class="btn btn-primary btn-sm" type="button" id="pasteCheck">Comprobar</button></div>
+        </div>
+
+        <div data-pane="demo" hidden>
+          <p class="field-note" style="margin-top:0">Cuatro archivos ficticios: Facturae correcto y con errores, registro Verifactu correcto (huella oficial de la AEAT) y con errores.</p>
+          <div class="mini-actions" style="justify-content:flex-start">
+            <button class="btn btn-primary btn-sm" type="button" id="demoFaOk">Facturae válido</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="demoFaBad">Facturae con errores</button>
+            <button class="btn btn-primary btn-sm" type="button" id="demoVfOk">Verifactu válido</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="demoVfBad">Verifactu con errores</button>
+          </div>
+        </div>
+
+        <p class="privacy"><span aria-hidden="true">🔒</span> El archivo se queda en tu dispositivo.</p>
+      </div>
+
+      <div class="panel" aria-live="polite" id="checkResult" data-report>
+        <div class="verdict" id="verdictCard">
+          <p class="k">Resultado</p>
+          <p class="v" id="verdictTitle">Sin archivo</p>
+          <p id="verdictText">Arrastra una factura o carga un ejemplo para empezar.</p>
+        </div>
+        <div class="bar" aria-hidden="true"><i id="scoreBar" style="width:0"></i></div>
+        <div class="scoreline"><span id="scoreNote">0 comprobaciones</span><span id="scorePct"></span></div>
+
+        <div class="summary" id="summary" hidden>
+          <div class="srow"><span>Tipo</span><b id="fFormat">–</b></div>
+          <div class="srow"><span>Número</span><b id="fNo">–</b></div>
+          <div class="srow"><span>Fecha</span><b id="fDate">–</b></div>
+          <div class="srow"><span>Emisor</span><b id="fSeller">–</b></div>
+          <div class="srow"><span>Cliente</span><b id="fBuyer">–</b></div>
+          <div class="srow"><span>Base</span><b id="fNet">–</b></div>
+          <div class="srow"><span>IVA</span><b id="fVat">–</b></div>
+          <div class="srow total"><span>Total</span><b id="fGross">–</b></div>
+        </div>
+
+        <div class="qrbox" id="qrBox" hidden>
+          <span class="lbl">URL del QR tributario (calculada)</span>
+          <code id="qrUrl"></code>
+        </div>
+
+        <div class="findings" id="findings"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2>Qué se comprueba</h2>
+    <p>El verificador distingue dos mundos que se confunden a menudo: <b>Verifactu</b> es la norma del software de facturación (registros, huella, QR); <b>Facturae</b> es el formato XML de la factura electrónica. Si tu archivo es una factura, se revisan sus campos y sus sumas; si es un registro, se revisan la huella y el encadenamiento.</p>
+    <div class="tbl-wrap">
+      <table class="srctbl">
+        <thead><tr><th>Comprobación</th><th>Qué se exige</th><th>Si falla</th></tr></thead>
+        <tbody>
+          <tr><td>NIF del emisor</td><td>NIF válido (8 dígitos y letra, NIE o CIF antiguo)</td><td>Error</td></tr>
+          <tr><td>Número y fecha</td><td>Serie y número (máx. 60 caracteres) y fecha DD-MM-AAAA en Verifactu; AAAA-MM-DD en Facturae</td><td>Error</td></tr>
+          <tr><td>Tipo de factura</td><td>F1 completa, F2 simplificada, R1-R5 rectificativas / Facturae FC, FA, FR</td><td>Error o aviso</td></tr>
+          <tr><td>Cuota e importe</td><td>CuotaTotal e ImporteTotal con dos decimales y punto</td><td>Error</td></tr>
+          <tr><td>Huella SHA-256</td><td>64 caracteres hexadecimales en mayúsculas, recalculable desde los 8 campos</td><td>Error</td></tr>
+          <tr><td>Encadenamiento</td><td>PrimerRegistro = S o huella del registro anterior</td><td>Aviso</td></tr>
+          <tr><td>QR tributario</td><td>nif, numserie, fecha, importe en la URL de cotejo de la AEAT</td><td>Se muestra la URL correcta</td></tr>
+          <tr><td>Totales Facturae</td><td>Líneas = TotalGrossAmount; impuestos = TotalTaxOutputs; InvoiceTotal y TotalExecutable coherentes</td><td>Error</td></tr>
+          <tr><td>Cabecera del lote</td><td>Importes del FileHeader = importes de la factura</td><td>Aviso</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn" style="margin-top:12px">
+      <span class="ci" aria-hidden="true">⚠️</span>
+      <div>No sustituye la validación oficial: el XSD de Facturae, el Servicio de Cotejo de la AEAT ni el envío real a la sede electrónica. Encuentra los errores que hacen que un registro sea rechazado o que la gestoría tenga que pedirte la factura otra vez.</div>
+    </div>
+    <p class="small">La huella se recalcula con los ocho campos del registro de alta: IDEmisorFactura, NumSerieFactura, FechaExpedicionFactura, TipoFactura, CuotaTotal, ImporteTotal, la huella del registro anterior y FechaHoraHusoGenRegistro. Ejemplo de referencia de la AEAT: <code>IDEmisorFactura=89890001K&amp;NumSerieFactura=12345678/G33&amp;…</code> → <code>3C464DAF…F38F12F60</code>.</p>
+  </section>
+
+  <section class="section prose">
+    <h2>El calendario, sin letra pequeña</h2>
+    <div class="tbl-wrap">
+      <table class="srctbl month-table">
+        <thead><tr><th>Fecha</th><th>Quién</th><th>Qué</th></tr></thead>
+        <tbody>
+          <tr><td>6 oct. 2027</td><td>Más de 8 M € de volumen de operaciones</td><td><span class="flag soon">Próximo</span> Emitir, remitir y recibir factura electrónica; informar de estados de factura y pago</td></tr>
+          <tr><td>6 oct. 2028</td><td>Resto de empresarios y profesionales</td><td><span class="flag">Plazo</span> Emitir, remitir y recibir factura electrónica</td></tr>
+          <tr><td>6 oct. 2028</td><td>Sistemas de facturación de todos los obligados</td><td><span class="flag">Plazo</span> Adaptación a Verifactu (RD 1007/2023)</td></tr>
+          <tr><td>6 oct. 2028</td><td>Personas jurídicas de hasta 8 M €</td><td>Informar de estados de factura y pago</td></tr>
+          <tr><td>6 oct. 2029</td><td>Personas físicas y entidades en atribución de rentas</td><td>Informar de estados de factura y pago</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Dos normas se cruzan. El <b>Real Decreto 238/2026</b>, activado por la Orden HAC/1028/2026, fija la factura electrónica obligatoria entre empresarios: 6 de octubre de 2027 para quien superó los 8 millones de euros y 6 de octubre de 2028 para el resto. El <b>Real Decreto-ley 43/2026</b>, publicado el 25 de noviembre, eliminó los plazos separados del 1 de enero y el 1 de julio de 2027 y llevó la adaptación de los sistemas Verifactu al 6 de octubre de 2028 para todos. Así, software y factura electrónica avanzan a la vez.</p>
+    <p>La <b>modalidad VERI*FACTU</b> envía cada registro a la AEAT; la modalidad no verificable conserva los registros en el sistema con huella encadenada y registro de eventos. En ambos casos la factura lleva QR tributario.</p>
+    <p class="small">Fuentes: sede.agenciatributaria.gob.es (calendario de implantación y especificaciones técnicas del QR), BOE (RD 238/2026, Orden HAC/1028/2026), nota informativa del Ministerio de Hacienda de 5 de octubre de 2026 y alerta de KPMG sobre el RDL 43/2026.</p>
+  </section>
+
+  <section class="section faq">
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>Mi programa no es VERI*FACTU: ¿estoy incumpliendo?</summary>
+      <p>No necesariamente. El reglamento admite sistemas «no verificables», pero exigen registros de facturación con huella encadenada, registro de eventos firmado y un QR que permita el cotejo. Lo que no vale es facturar con una plantilla de Word o un programa sin estos controles.</p>
+    </details>
+    <details>
+      <summary>Tengo un autónomo en módulos: ¿me afecta?</summary>
+      <p>Sí, si usas un sistema informático de facturación. El artículo 3.1.b) del RD 1007/2023 alcanza a los contribuyentes del IRPF que desarrollan actividades económicas, en estimación directa u objetiva. Quedan fuera, por ejemplo, quienes llevan los libros registro por el Suministro Inmediato de Información (SII).</p>
+    </details>
+    <details>
+      <summary>¿El QR debe llevar la huella?</summary>
+      <p>No. La AEAT lo dice expresamente: la huella del registro de facturación no forma parte de los datos del QR tributario (a diferencia de TicketBAI). El QR lleva NIF, número de serie y número, fecha e importe total; con eso la AEAT localiza la factura.</p>
+    </details>
+    <details>
+      <summary>¿Se guarda mi factura en algún sitio?</summary>
+      <p>No. El archivo se lee en la memoria del navegador y desaparece al cerrar la pestaña. No hay servidor, ni cuenta, ni copia. Solo se carga Google Analytics 4 con IP anonimizada para contar visitas.</p>
+    </details>
+  </section>
+
+  <section class="section">
+    <div class="cta-card">
+      <h3>Que la factura llegue sola a la gestoría</h3>
+      <p>Con Make puedes enviar cada factura a Drive, avisar a tu asesor y preparar el modelo 303 sin tocar nada (35 % en el primer plan). Si prefieres plantillas listas, el pack Client-Ops trae presupuestos, facturas, reclamaciones y ficha de cliente (29 $).</p>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://www.make.com/en/register?pc=rkh0943" target="_blank" rel="noopener sponsored" data-aff="make">Probar Make gratis</a>
+        <a class="btn btn-ghost" href="https://7118239603124.gumroad.com/l/freelancer-client-ops-automation-pack" target="_blank" rel="noopener sponsored" data-aff="gumroad">Ver el pack de 29 $</a>
+      </div>
+      <p class="disclosure">Enlaces de afiliado: una suscripción a través de ellos puede darnos una comisión, sin coste extra para ti.</p>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2>Ver también</h2>
+    <div class="kpis" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <a class="kpi" href="https://jwrkh0943-ctrl.github.io/de-rechner/xrechnung-checker.html" hreflang="de" style="display:block"><dt>Alemania · XRechnung</dt><dd style="font-size:14px;letter-spacing:0">Control del XML y plazos 2027/2028 →</dd></a>
+      <a class="kpi" href="https://jwrkh0943-ctrl.github.io/fr-calc/factur-x-checker.html" hreflang="fr" style="display:block"><dt>Francia · Factur-X</dt><dd style="font-size:14px;letter-spacing:0">XML y las cuatro menciones nuevas →</dd></a>
+    </div>
+    <p class="small" style="margin-top:12px">Cifra Lab es una herramienta independiente y no tiene relación con la Agencia Tributaria. Comprobaciones indicativas, actualizadas a 3 de diciembre de 2026; no son asesoramiento fiscal.</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Calculadoras</h4>
+        <ul>
+          <li><a href="calculadora-autonomo.html">Cuota y neto del autónomo</a></li>
+          <li><a href="calculadora-iva-margen.html">IVA y margen</a></li>
+          <li><a href="verifactu-checker.html">Verificador Verifactu</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Otras herramientas gratis</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">Cifra Lab · todas las calculadoras</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/de-rechner/" hreflang="de">Rechenwerk (alemán)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/fr-calc/" hreflang="fr">Chiffre Lab (francés)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/jp-calc/" hreflang="ja">手取り計算ラボ (japonés)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/" hreflang="en">Trade Lab — CBAM y EUDR (inglés)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Este sitio</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/privacy.html">Privacidad</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/" hreflang="ko">Tools Lab (inicio)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">© 2026 Cifra Lab · Cifras revisadas en diciembre de 2026. Sin cuentas, sin servidor: tus archivos no salen del navegador.</p>
+    <p class="legal">Importes y fechas indicativos, sin valor de asesoramiento fiscal, contable o jurídico.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' });
+  var numFmt = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  /* ---------- calendario ---------- */
+  function deadline() {
+    var high = $('vol').value === 'high';
+    var who = $('who').value;
+    var box = $('deadlineBox');
+    if (high) {
+      $('deadlineTitle').textContent = '6 de octubre de 2027';
+      $('deadlineText').textContent = 'Con más de 8 millones de euros de volumen de operaciones, emites y recibes factura electrónica desde el 6 de octubre de 2027, y también informas de los estados de factura y pago. Verifactu: sistema adaptado antes del 6 de octubre de 2028.';
+      box.className = 'verdict err';
+    } else if (who === 'auto') {
+      $('deadlineTitle').textContent = '6 de octubre de 2028';
+      $('deadlineText').textContent = 'Emites y recibes factura electrónica desde el 6 de octubre de 2028. Verifactu: sistema adaptado antes de esa fecha. Informar de estados de factura y pago: desde el 6 de octubre de 2029.';
+      box.className = 'verdict warn';
+    } else {
+      $('deadlineTitle').textContent = '6 de octubre de 2028';
+      $('deadlineText').textContent = 'Emites y recibes factura electrónica desde el 6 de octubre de 2028, y desde ese mismo día informas de estados de factura y pago. Verifactu: sistema adaptado antes del 6 de octubre de 2028.';
+      box.className = 'verdict warn';
+    }
+  }
+  $('vol').addEventListener('change', deadline);
+  $('who').addEventListener('change', deadline);
+  deadline();
+
+  /* ---------- tabs ---------- */
+  var tabs = document.querySelectorAll('[data-tab]');
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      document.querySelectorAll('[data-pane]').forEach(function (p) { p.hidden = p.getAttribute('data-pane') !== b.getAttribute('data-tab'); });
+    });
+  });
+
+  /* ---------- helpers ---------- */
+  function txt(el) { return el ? (el.textContent || '').trim() : ''; }
+  function kid(el, name) {
+    if (!el) { return null; }
+    for (var i = 0; i < el.children.length; i++) { if (el.children[i].localName === name) { return el.children[i]; } }
+    return null;
+  }
+  function path(el, list) {
+    var cur = el;
+    for (var i = 0; i < list.length && cur; i++) { cur = kid(cur, list[i]); }
+    return cur;
+  }
+  function all(el, name) {
+    return el ? Array.prototype.slice.call(el.getElementsByTagName('*')).filter(function (n) { return n.localName === name; }) : [];
+  }
+  function first(el, name) { var a = all(el, name); return a.length ? a[0] : null; }
+  function money(s) {
+    if (s === null || s === undefined) { return null; }
+    var t = String(s).replace(/\s/g, '').replace(',', '.');
+    var v = parseFloat(t);
+    return isFinite(v) ? v : null;
+  }
+  function close(a, b, tol) { return a !== null && b !== null && Math.abs(a - b) <= (tol || 0.02); }
+  function eurTxt(v) { return v === null ? '–' : eur.format(v); }
+  var NIF_RE = /^(\d{8}[A-Z]|[XYZ]\d{7}[A-Z]|[KLM]\d{7}[A-Z]|[A-HJ-NP-SUVW]\d{7}[0-9A-J])$/;
+
+  async function sha256Hex(str) {
+    var bytes = new TextEncoder().encode(str);
+    var digest = await crypto.subtle.digest('SHA-256', bytes);
+    return Array.prototype.map.call(new Uint8Array(digest), function (b) {
+      return ('0' + b.toString(16)).slice(-2);
+    }).join('').toUpperCase();
+  }
+
+  /* ---------- extraction ---------- */
+  function extract(doc) {
+    var root = doc.documentElement;
+    var ln = root.localName;
+    var r = { kind: '', no: '', date: '', seller: '', sellerNif: '', buyer: '', buyerNif: '',
+              docType: '', cls: '', currency: '', net: null, vat: null, total: null, withheld: null,
+              exec: null, linesSum: null, taxes: [], schema: '', vf: null };
+
+    if (ln === 'Facturae' || all(root, 'FileHeader').length && all(root, 'Invoices').length) {
+      r.kind = 'Facturae';
+      var fh = kid(root, 'FileHeader');
+      r.schema = txt(kid(fh, 'SchemaVersion'));
+      var batch = kid(fh, 'Batch');
+      r.headerTotal = batch ? money(txt(path(batch, ['TotalInvoicesAmount', 'TotalAmount']))) : null;
+      var parties = kid(root, 'Parties');
+      var seller = kid(parties, 'SellerParty');
+      var buyer = kid(parties, 'BuyerParty');
+      function party(p) {
+        var o = { name: '', nif: '' };
+        if (!p) { return o; }
+        o.nif = txt(path(p, ['TaxIdentification', 'TaxIdentificationNumber']));
+        o.name = txt(path(p, ['LegalEntity', 'CorporateName'])) || txt(path(p, ['Individual', 'Name'])) || txt(path(p, ['Individual', 'FirstSurname']));
+        return o;
+      }
+      var so = party(seller), bo = party(buyer);
+      r.seller = so.name; r.sellerNif = so.nif;
+      r.buyer = bo.name; r.buyerNif = bo.nif;
+      var inv = path(root, ['Invoices', 'Invoice']);
+      if (inv) {
+        var hd = kid(inv, 'InvoiceHeader');
+        r.no = txt(kid(hd, 'InvoiceNumber'));
+        r.docType = txt(kid(hd, 'InvoiceDocumentType'));
+        r.cls = txt(kid(hd, 'InvoiceClass'));
+        var isd = kid(inv, 'InvoiceIssueData');
+        r.date = txt(kid(isd, 'IssueDate'));
+        r.currency = txt(kid(isd, 'InvoiceCurrencyCode'));
+        all(inv, 'TaxesOutputs').forEach(function (block) {
+          all(block, 'Tax').forEach(function (t) {
+            r.taxes.push({
+              code: txt(kid(t, 'TaxTypeCode')),
+              rate: money(txt(kid(t, 'TaxRate'))),
+              base: money(txt(path(t, ['TaxableBase', 'TotalAmount']))),
+              amount: money(txt(path(t, ['TaxAmount', 'TotalAmount'])))
+            });
+          });
+        });
+        var tot = kid(inv, 'InvoiceTotals');
+        if (tot) {
+          r.net = money(txt(kid(tot, 'TotalGrossAmountBeforeTaxes'))) !== null ? money(txt(kid(tot, 'TotalGrossAmountBeforeTaxes'))) : money(txt(kid(tot, 'TotalGrossAmount')));
+          r.vat = money(txt(kid(tot, 'TotalTaxOutputs')));
+          r.withheld = money(txt(kid(tot, 'TotalTaxesWithheld')));
+          r.total = money(txt(kid(tot, 'InvoiceTotal')));
+          r.exec = money(txt(kid(tot, 'TotalExecutableAmount')));
+        }
+        all(inv, 'InvoiceLine').forEach(function (line) {
+          r.linesSum = (r.linesSum || 0) + (money(txt(kid(line, 'GrossAmount'))) || 0);
+        });
+        if (r.linesSum === 0) { r.linesSum = null; }
+      }
+    } else {
+      var reg = ln === 'RegistroAlta' ? root : first(root, 'RegistroAlta');
+      if (reg) {
+        r.kind = 'Verifactu';
+        var idf = kid(reg, 'IDFactura');
+        r.vf = {
+          nif: txt(kid(idf, 'IDEmisorFactura')),
+          num: txt(kid(idf, 'NumSerieFactura')),
+          fecha: txt(kid(idf, 'FechaExpedicionFactura')),
+          tipo: txt(kid(reg, 'TipoFactura')),
+          cuota: txt(kid(reg, 'CuotaTotal')),
+          importe: txt(kid(reg, 'ImporteTotal')),
+          huella: txt(kid(reg, 'Huella')),
+          ts: txt(kid(reg, 'FechaHoraHusoGenRegistro')),
+          enc: kid(reg, 'Encadenamiento'),
+          prev: ''
+        };
+        if (r.vf.enc) {
+          var prev = kid(r.vf.enc, 'RegistroAnterior');
+          if (prev) { r.vf.prev = txt(kid(prev, 'Huella')); }
+          r.vf.first = txt(kid(r.vf.enc, 'PrimerRegistro'));
+        }
+        r.no = r.vf.num;
+        r.date = r.vf.fecha;
+        r.sellerNif = r.vf.nif;
+        r.vat = money(r.vf.cuota);
+        r.total = money(r.vf.importe);
+      }
+    }
+    return r;
+  }
+
+  /* ---------- checks ---------- */
+  async function check(doc) {
+    var r = extract(doc);
+    var out = [];
+    function add(s, t, d, br, fix) { out.push({ s: s, t: t, d: d, br: br, fix: fix }); }
+
+    if (!r.kind) {
+      add('err', 'Formato no reconocido', 'La raíz del archivo es «' + doc.documentElement.localName + '». Se esperaba Facturae (fe:Facturae) o un registro Verifactu (RegistroAlta).', '', 'Comprueba que abres el XML y no el PDF.');
+      return { r: r, out: out };
+    }
+
+    if (r.kind === 'Verifactu') {
+      var h = r.vf;
+      add('ok', 'Registro de facturación Verifactu detectado', 'Bloque RegistroAlta localizado.', 'RD 1007/2023');
+
+      if (NIF_RE.test(h.nif)) { add('ok', 'NIF del emisor válido', h.nif, 'IDEmisorFactura'); }
+      else { add('err', 'NIF del emisor inválido', '«' + h.nif + '» no tiene formato de NIF/NIE/CIF español.', 'IDEmisorFactura'); }
+
+      if (h.num && h.num.length <= 60) { add('ok', 'Serie y número válidos', h.num + ' (' + h.num.length + ' caracteres)', 'NumSerieFactura'); }
+      else if (!h.num) { add('err', 'Falta el número de factura', 'Es obligatorio identificar la factura por serie y número.', 'NumSerieFactura'); }
+      else { add('err', 'Número demasiado largo', 'Máximo 60 caracteres; tiene ' + h.num.length + '.', 'NumSerieFactura'); }
+
+      if (/^\d{2}-\d{2}-\d{4}$/.test(h.fecha)) { add('ok', 'Fecha de expedición en formato correcto', h.fecha + ' (DD-MM-AAAA)', 'FechaExpedicionFactura'); }
+      else { add('err', 'Fecha con formato incorrecto', '«' + h.fecha + '» debe ser DD-MM-AAAA, por ejemplo 21-11-2026.', 'FechaExpedicionFactura'); }
+
+      if (/^F[123]$/.test(h.tipo)) { add('ok', 'Tipo de factura válido', h.tipo, 'TipoFactura'); }
+      else if (/^R[1-5]$/.test(h.tipo)) { add('ok', 'Factura rectificativa', h.tipo + ' — recuerda que debe referenciar la factura original.', 'TipoFactura'); }
+      else { add('err', 'Tipo de factura no válido', '«' + h.tipo + '» no es F1, F2, F3 ni R1-R5.', 'TipoFactura'); }
+
+      if (/^\d+(\.\d{2})$/.test(h.cuota)) { add('ok', 'Cuota total con dos decimales', h.cuota, 'CuotaTotal'); }
+      else { add('err', 'Cuota con formato incorrecto', '«' + h.cuota + '» debe llevar dos decimales y punto: 315.00.', 'CuotaTotal'); }
+
+      if (/^\d+(\.\d{2})$/.test(h.importe)) { add('ok', 'Importe total con dos decimales', h.importe, 'ImporteTotal'); }
+      else { add('err', 'Importe con formato incorrecto', '«' + h.importe + '» debe llevar dos decimales y punto: 1815.00.', 'ImporteTotal'); }
+
+      if (/^[0-9A-F]{64}$/.test(h.huella)) { add('ok', 'Huella con formato válido', '64 caracteres hexadecimales en mayúsculas.', 'Huella'); }
+      else { add('err', 'Huella con formato incorrecto', 'Debe ser SHA-256 en hexadecimal, 64 caracteres, en mayúsculas.', 'Huella', 'Recalcula la huella con el documento técnico de la AEAT (v0.1.2).'); }
+
+      if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}([+-]\d{2}:\d{2}|Z)$/.test(h.ts)) { add('ok', 'Marca de tiempo con huso', h.ts, 'FechaHoraHusoGenRegistro'); }
+      else { add('err', 'Marca de tiempo sin huso o con formato incorrecto', '«' + h.ts + '» debe ser ISO 8601 con desplazamiento, por ejemplo 2026-11-21T19:20:30+01:00.', 'FechaHoraHusoGenRegistro'); }
+
+      if (h.first === 'S') { add('ok', 'Primer registro de la cadena', 'Encadenamiento/PrimerRegistro = S.', 'Encadenamiento'); }
+      else if (h.prev) { add('ok', 'Registro encadenado', 'Huella anterior: ' + h.prev.slice(0, 16) + '…', 'Encadenamiento'); }
+      else { add('warn', 'Sin encadenamiento declarado', 'Debe indicarse PrimerRegistro = S o la huella del registro anterior.', 'Encadenamiento'); }
+
+      /* hash recalculation */
+      var cadena = 'IDEmisorFactura=' + h.nif +
+        '&NumSerieFactura=' + h.num +
+        '&FechaExpedicionFactura=' + h.fecha +
+        '&TipoFactura=' + h.tipo +
+        '&CuotaTotal=' + h.cuota +
+        '&ImporteTotal=' + h.importe +
+        '&Huella=' + (h.first === 'S' ? '' : h.prev) +
+        '&FechaHoraHusoGenRegistro=' + h.ts;
+      if (window.crypto && crypto.subtle) {
+        try {
+          var calc = await sha256Hex(cadena);
+          if (calc === h.huella) {
+            add('ok', 'Huella recalculada: coincide', 'SHA-256 de los ocho campos = ' + calc.slice(0, 24) + '…', 'Huella');
+          } else {
+            add('err', 'La huella no coincide con los datos', 'Calculada ' + calc + '; en el registro ' + (h.huella || '(vacía)') + '. Causas habituales: decimales, orden de campos, huso horario o huella anterior equivocada.', 'Huella',
+              'Comprueba que CuotaTotal e ImporteTotal van con dos decimales y punto, y que la fecha es DD-MM-AAAA.');
+          }
+        } catch (e) {
+          add('info', 'No se pudo recalcular la huella', 'El navegador no permitió usar crypto.subtle.', 'Huella');
+        }
+      } else {
+        add('info', 'Recálculo de huella no disponible', 'Este navegador no expone SHA-256 en contexto seguro.', 'Huella');
+      }
+
+      /* QR */
+      if (h.nif && h.num && h.fecha && h.importe) {
+        var base = 'https://www2.agenciatributaria.gob.es/wlpl/TIKE-CONT/ValidarQR';
+        var url = base + '?nif=' + encodeURIComponent(h.nif) + '&numserie=' + encodeURIComponent(h.num) + '&fecha=' + encodeURIComponent(h.fecha) + '&importe=' + encodeURIComponent(h.importe);
+        r.qr = url;
+        add('ok', 'QR tributario construible', 'URL de cotejo generada con los cuatro parámetros obligatorios. En sistemas no VERI*FACTU el servicio es ValidarQRNoVerifactu.', 'Art. 21 RD 1007/2023');
+      } else {
+        add('warn', 'No se puede construir el QR', 'Faltan NIF, número, fecha o importe.', 'Art. 21 RD 1007/2023');
+      }
+
+      add('info', 'El QR no lleva la huella', 'La AEAT lo indica expresamente: la huella del registro no forma parte del QR tributario. Debe medir 30x30 a 40x40 mm y llevar encima el texto «QR tributario».', 'QR');
+      return { r: r, out: out };
+    }
+
+    /* ---------- Facturae ---------- */
+    add('ok', 'Factura Facturae detectada', r.schema ? 'Versión de esquema ' + r.schema : 'Sin SchemaVersion declarado.', 'Facturae');
+    if (/^3\.2\.\d$/.test(r.schema)) { add('ok', 'Versión de esquema admitida', r.schema, 'SchemaVersion'); }
+    else { add('warn', 'Versión de esquema no habitual', '«' + r.schema + '» — la versión vigente en el ámbito público es 3.2.2.', 'SchemaVersion'); }
+
+    if (r.no) { add('ok', 'Número de factura presente', r.no, 'InvoiceNumber'); }
+    else { add('err', 'Falta el número de factura', 'Serie y número son obligatorios.', 'InvoiceNumber'); }
+
+    if (/^\d{4}-\d{2}-\d{2}$/.test(r.date)) { add('ok', 'Fecha de emisión válida', r.date, 'IssueDate'); }
+    else { add('err', 'Fecha de emisión incorrecta', '«' + r.date + '» debe ser AAAA-MM-DD.', 'IssueDate'); }
+
+    if (['FC', 'FA', 'FR'].indexOf(r.docType) !== -1) { add('ok', 'Tipo de documento válido', r.docType, 'InvoiceDocumentType'); }
+    else { add('warn', 'Tipo de documento atípico', '«' + r.docType + '» — lo habitual es FC (completa), FA (autofactura) o FR (recapitulativa).', 'InvoiceDocumentType'); }
+
+    if (['OO', 'OR', 'OC', 'CO', 'CR', 'CG'].indexOf(r.cls) !== -1) { add('ok', 'Clase de factura válida', r.cls, 'InvoiceClass'); }
+    else { add('warn', 'Clase de factura atípica', '«' + r.cls + '» — lo habitual es OO (original) o CO (copia).', 'InvoiceClass'); }
+
+    if (r.currency && r.currency.toUpperCase() === 'EUR') { add('ok', 'Moneda EUR', 'Importes en euros.', 'InvoiceCurrencyCode'); }
+    else { add('warn', 'Moneda distinta del euro', '«' + r.currency + '» — entre empresas españolas lo normal es EUR.', 'InvoiceCurrencyCode'); }
+
+    if (NIF_RE.test(r.sellerNif)) { add('ok', 'NIF del emisor válido', r.sellerNif, 'SellerParty'); }
+    else { add('err', 'NIF del emisor inválido', '«' + r.sellerNif + '» no tiene formato español.', 'SellerParty'); }
+    if (r.seller) { add('ok', 'Nombre del emisor presente', r.seller, 'SellerParty'); }
+    else { add('err', 'Falta el nombre del emisor', 'La denominación social o el nombre es obligatorio.', 'SellerParty'); }
+
+    if (NIF_RE.test(r.buyerNif)) { add('ok', 'NIF del cliente válido', r.buyerNif, 'BuyerParty'); }
+    else { add('err', 'NIF del cliente inválido', '«' + r.buyerNif + '» no tiene formato español.', 'BuyerParty'); }
+    if (r.buyer) { add('ok', 'Nombre del cliente presente', r.buyer, 'BuyerParty'); }
+    else { add('err', 'Falta el nombre del cliente', 'Sin destinatario identificado no se puede enviar.', 'BuyerParty'); }
+
+    var taxSum = r.taxes.reduce(function (a, t) { return a + (t.amount || 0); }, 0);
+    if (r.taxes.length && r.vat !== null) {
+      if (close(taxSum, r.vat)) { add('ok', 'Impuestos coinciden con el total', eurTxt(r.vat) + ' en ' + r.taxes.length + ' tipo(s).', 'TaxesOutputs'); }
+      else { add('err', 'Impuestos no coinciden', 'La suma de TaxesOutputs da ' + eurTxt(taxSum) + ', y TotalTaxOutputs dice ' + eurTxt(r.vat) + '.', 'TaxesOutputs'); }
+    } else if (!r.taxes.length) { add('err', 'Sin desglose de impuestos', 'Falta el bloque TaxesOutputs.', 'TaxesOutputs'); }
+
+    r.taxes.forEach(function (t) {
+      if (t.base === null || t.amount === null || t.rate === null) { return; }
+      if (['01', '02', '03', '04', '05', '06', '08', '09'].indexOf(t.code) === -1) { add('warn', 'Código de impuesto desconocido', '«' + t.code + '» — 01 es IVA, 03 IGIC, 02 IPI.', 'TaxTypeCode'); }
+      var exp = Math.round(t.base * t.rate) / 100;
+      if (Math.abs(exp - t.amount) <= 0.03) { add('ok', 'Tipo ' + numFmt.format(t.rate) + ' % coherente', eurTxt(t.base) + ' × ' + numFmt.format(t.rate) + ' % = ' + eurTxt(t.amount), 'TaxRate'); }
+      else { add('err', 'Cuota incoherente con el tipo', numFmt.format(t.rate) + ' % sobre ' + eurTxt(t.base) + ' da ' + eurTxt(exp) + ', declarado ' + eurTxt(t.amount) + '.', 'TaxRate'); }
+    });
+
+    if (r.linesSum !== null && r.net !== null) {
+      if (close(r.linesSum, r.net)) { add('ok', 'Líneas cuadran con la base', eurTxt(r.linesSum), 'TotalGrossAmount'); }
+      else { add('err', 'Líneas y base no cuadran', 'Las líneas suman ' + eurTxt(r.linesSum) + ' y la base declarada es ' + eurTxt(r.net) + '.', 'TotalGrossAmount'); }
+    }
+
+    if (r.net !== null && r.vat !== null && r.total !== null) {
+      var expect = Math.round((r.net + r.vat - (r.withheld || 0)) * 100) / 100;
+      if (Math.abs(expect - r.total) <= 0.02) { add('ok', 'Importe total coherente', eurTxt(r.total), 'InvoiceTotal'); }
+      else { add('err', 'Importe total incorrecto', 'Base ' + eurTxt(r.net) + ' + IVA ' + eurTxt(r.vat) + ' − retenciones ' + eurTxt(r.withheld || 0) + ' = ' + eurTxt(expect) + ', declarado ' + eurTxt(r.total) + '.', 'InvoiceTotal'); }
+    } else { add('err', 'Faltan totales', 'InvoiceTotals debe incluir base, impuestos e importe total.', 'InvoiceTotals'); }
+
+    if (r.exec !== null && r.total !== null) {
+      if (close(r.exec, r.total, 0.02)) { add('ok', 'Total a pagar coherente', eurTxt(r.exec), 'TotalExecutableAmount'); }
+      else { add('warn', 'Total ejecutable distinto del total', eurTxt(r.exec) + ' frente a ' + eurTxt(r.total) + ' — puede deberse a anticipos o redondeos.', 'TotalExecutableAmount'); }
+    }
+
+    if (r.headerTotal !== null && r.total !== null) {
+      if (close(r.headerTotal, r.total, 0.02)) { add('ok', 'Cabecera del lote coherente', eurTxt(r.headerTotal), 'FileHeader'); }
+      else { add('warn', 'Cabecera del lote no coincide', 'FileHeader dice ' + eurTxt(r.headerTotal) + ' y la factura ' + eurTxt(r.total) + '.', 'FileHeader', 'Revisa Batch/TotalInvoicesAmount si el archivo se ha modificado a mano.'); }
+    }
+
+    return { r: r, out: out };
+  }
+
+  /* ---------- render ---------- */
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
+
+  function paint(res) {
+    var r = res.r, out = res.out;
+    var errs = out.filter(function (f) { return f.s === 'err'; }).length;
+    var warns = out.filter(function (f) { return f.s === 'warn'; }).length;
+    var oks = out.filter(function (f) { return f.s === 'ok'; }).length;
+    var infos = out.filter(function (f) { return f.s === 'info'; }).length;
+    var total = errs + warns + oks;
+    var pct = total ? Math.round(oks / total * 100) : 0;
+
+    var card = $('verdictCard');
+    card.className = 'verdict' + (errs ? ' err' : warns ? ' warn' : '');
+    if (!r.kind) {
+      $('verdictTitle').textContent = 'Formato no reconocido';
+      $('verdictText').textContent = 'El archivo no es una factura Facturae ni un registro de facturación Verifactu.';
+    } else if (errs) {
+      $('verdictTitle').textContent = errs + (errs === 1 ? ' error a corregir' : ' errores a corregir');
+      $('verdictText').textContent = 'Mientras estos puntos sigan así, el registro puede ser rechazado o la factura devuelta.' + (warns ? ' Además, ' + warns + ' aviso(s).' : '');
+    } else if (warns) {
+      $('verdictTitle').textContent = 'Se puede enviar, con ' + warns + ' aviso(s)';
+      $('verdictText').textContent = 'No hay errores bloqueantes: los avisos afectan a campos que la AEAT o tu cliente pueden exigir.';
+    } else {
+      $('verdictTitle').textContent = 'Todas las comprobaciones pasan';
+      $('verdictText').textContent = 'Campos, huella y totales coherentes. Falta la validación en tu programa o en la sede electrónica.';
+    }
+
+    $('scoreBar').style.width = pct + '%';
+    $('scoreBar').parentNode.className = 'bar' + (pct < 70 ? ' warn' : '');
+    $('scoreNote').textContent = oks + ' / ' + total + ' comprobaciones · ' + errs + ' error(es) · ' + warns + ' aviso(s)' + (infos ? ' · ' + infos + ' nota(s)' : '');
+    $('scorePct').textContent = total ? pct + ' %' : '';
+
+    $('summary').hidden = false;
+    $('fFormat').textContent = r.kind === 'Verifactu' ? 'Verifactu · registro de alta' : 'Facturae ' + (r.schema || '');
+    $('fNo').textContent = r.no || '–';
+    $('fDate').textContent = r.date || '–';
+    $('fSeller').textContent = (r.seller || '–') + (r.sellerNif ? ' · ' + r.sellerNif : '');
+    $('fBuyer').textContent = r.kind === 'Verifactu' ? '—' : (r.buyer || '–') + (r.buyerNif ? ' · ' + r.buyerNif : '');
+    $('fNet').textContent = r.kind === 'Verifactu' ? '—' : eurTxt(r.net);
+    $('fVat').textContent = eurTxt(r.vat);
+    $('fGross').textContent = eurTxt(r.total);
+
+    if (r.qr) {
+      $('qrBox').hidden = false;
+      $('qrUrl').textContent = r.qr;
+    } else {
+      $('qrBox').hidden = true;
+    }
+
+    var icons = { err: '✕', warn: '!', ok: '✓', info: 'i' };
+    var host = $('findings');
+    host.innerHTML = '';
+    out.sort(function (a, b) {
+      var o = { err: 0, warn: 1, info: 2, ok: 3 };
+      return o[a.s] - o[b.s];
+    }).forEach(function (f) {
+      var d = document.createElement('div');
+      d.className = 'finding ' + f.s;
+      var i = document.createElement('span');
+      i.className = 'i';
+      i.textContent = icons[f.s];
+      var body = document.createElement('div');
+      var t = document.createElement('div');
+      t.className = 't';
+      t.textContent = f.t;
+      if (f.br) {
+        var b = document.createElement('span');
+        b.className = 'br';
+        b.textContent = f.br;
+        t.appendChild(b);
+      }
+      body.appendChild(t);
+      if (f.d) {
+        var de = document.createElement('div');
+        de.className = 'd';
+        de.textContent = f.d;
+        body.appendChild(de);
+      }
+      if (f.fix) {
+        var fx = document.createElement('span');
+        fx.className = 'fix';
+        fx.textContent = '→ ' + f.fix;
+        body.appendChild(fx);
+      }
+      d.appendChild(i); d.appendChild(body); host.appendChild(d);
+    });
+  }
+
+  /* ---------- input ---------- */
+  function parseXml(text) {
+    var doc = new DOMParser().parseFromString(text, 'application/xml');
+    if (doc.getElementsByTagName('parsererror').length) {
+      var msg = doc.getElementsByTagName('parsererror')[0].textContent || 'XML ilegible';
+      return { error: msg.replace(/\s+/g, ' ').slice(0, 200) };
+    }
+    return { doc: doc };
+  }
+  function xmlError(msg) {
+    $('verdictCard').className = 'verdict err';
+    $('verdictTitle').textContent = 'XML ilegible';
+    $('verdictText').textContent = msg;
+    $('scoreNote').textContent = 'Sin comprobaciones';
+    $('scorePct').textContent = '';
+    $('scoreBar').style.width = '0';
+    $('summary').hidden = true;
+    $('qrBox').hidden = true;
+    $('findings').innerHTML = '<div class="finding info"><span class="i">i</span><div><div class="t">El archivo no es un XML válido</div><div class="d">Causas frecuentes: archivo cortado, «&amp;» sin escapar o un PDF en lugar del XML.</div></div></div>';
+  }
+  async function handleText(text) {
+    var p = parseXml(text);
+    if (p.error) { xmlError(p.error); return; }
+    var res = await check(p.doc);
+    paint(res);
+  }
+  function readFile(file) {
+    if (!file) { return; }
+    if (file.size > 3 * 1024 * 1024) { xmlError('Archivo de más de 3 MB: comprueba solo el XML, no el archivo completo.'); return; }
+    $('fileName').textContent = file.name + ' · ' + Math.round(file.size / 1024) + ' KB';
+    var fr = new FileReader();
+    fr.onload = function () { handleText(String(fr.result)); };
+    fr.onerror = function () { xmlError('No se pudo leer el archivo.'); };
+    fr.readAsText(file, 'UTF-8');
+  }
+  var drop = $('drop');
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { readFile(e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]); });
+  $('pick').addEventListener('click', function () { $('file').click(); });
+  $('file').addEventListener('change', function (e) { readFile(e.target.files[0]); });
+  $('pasteCheck').addEventListener('click', function () {
+    var v = $('xmlIn').value.trim();
+    if (!v) { xmlError('Pega primero el XML.'); return; }
+    handleText(v);
+  });
+
+  /* ---------- ejemplos ---------- */
+  var FA_OK = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+'<fe:Facturae xmlns:fe="http://www.facturae.gob.es/formato/Versiones/Facturaev3_2_2.xml">\n' +
+'  <FileHeader>\n' +
+'    <SchemaVersion>3.2.2</SchemaVersion>\n' +
+'    <Modality>I</Modality>\n' +
+'    <InvoiceIssuerType>EM</InvoiceIssuerType>\n' +
+'    <Batch><BatchIdentifier>B12345678_2026_0142</BatchIdentifier><InvoicesCount>1</InvoicesCount>\n' +
+'      <TotalInvoicesAmount><TotalAmount>1815.00</TotalAmount></TotalInvoicesAmount>\n' +
+'      <TotalOutstandingAmount><TotalAmount>1815.00</TotalAmount></TotalOutstandingAmount>\n' +
+'      <TotalExecutableAmount><TotalAmount>1815.00</TotalAmount></TotalExecutableAmount>\n' +
+'      <InvoiceCurrencyCode>EUR</InvoiceCurrencyCode>\n' +
+'    </Batch>\n' +
+'  </FileHeader>\n' +
+'  <Parties>\n' +
+'    <SellerParty>\n' +
+'      <TaxIdentification><PersonTypeCode>J</PersonTypeCode><ResidenceTypeCode>R</ResidenceTypeCode><TaxIdentificationNumber>B12345678</TaxIdentificationNumber></TaxIdentification>\n' +
+'      <LegalEntity><CorporateName>Estudio Bruma SL</CorporateName><AddressInSpain><Address>Paseo de la Castellana 120</Address><PostCode>28046</PostCode><Town>Madrid</Town><Province>Madrid</Province><CountryCode>ESP</CountryCode></AddressInSpain></LegalEntity>\n' +
+'    </SellerParty>\n' +
+'    <BuyerParty>\n' +
+'      <TaxIdentification><PersonTypeCode>J</PersonTypeCode><ResidenceTypeCode>R</ResidenceTypeCode><TaxIdentificationNumber>A87654321</TaxIdentificationNumber></TaxIdentification>\n' +
+'      <LegalEntity><CorporateName>Construcciones Delta SA</CorporateName><AddressInSpain><Address>Calle Colón 4</Address><PostCode>46004</PostCode><Town>Valencia</Town><Province>Valencia</Province><CountryCode>ESP</CountryCode></AddressInSpain></LegalEntity>\n' +
+'    </BuyerParty>\n' +
+'  </Parties>\n' +
+'  <Invoices>\n' +
+'    <Invoice>\n' +
+'      <InvoiceHeader><InvoiceNumber>2026-0142</InvoiceNumber><InvoiceDocumentType>FC</InvoiceDocumentType><InvoiceClass>OO</InvoiceClass></InvoiceHeader>\n' +
+'      <InvoiceIssueData><IssueDate>2026-11-21</IssueDate><InvoiceCurrencyCode>EUR</InvoiceCurrencyCode><TaxCurrencyCode>EUR</TaxCurrencyCode><LanguageName>es</LanguageName></InvoiceIssueData>\n' +
+'      <TaxesOutputs><Tax><TaxTypeCode>01</TaxTypeCode><TaxRate>21.00</TaxRate><TaxableBase><TotalAmount>1500.00</TotalAmount></TaxableBase><TaxAmount><TotalAmount>315.00</TotalAmount></TaxAmount></Tax></TaxesOutputs>\n' +
+'      <InvoiceTotals>\n' +
+'        <TotalGrossAmount>1500.00</TotalGrossAmount>\n' +
+'        <TotalGeneralDiscounts>0.00</TotalGeneralDiscounts>\n' +
+'        <TotalGrossAmountBeforeTaxes>1500.00</TotalGrossAmountBeforeTaxes>\n' +
+'        <TotalTaxOutputs>315.00</TotalTaxOutputs>\n' +
+'        <TotalTaxesWithheld>0.00</TotalTaxesWithheld>\n' +
+'        <InvoiceTotal>1815.00</InvoiceTotal>\n' +
+'        <TotalOutstandingAmount>1815.00</TotalOutstandingAmount>\n' +
+'        <TotalExecutableAmount>1815.00</TotalExecutableAmount>\n' +
+'      </InvoiceTotals>\n' +
+'      <Items><InvoiceLine><ItemDescription>Reforma de local comercial</ItemDescription><Quantity>1.0</Quantity><UnitOfMeasure>01</UnitOfMeasure><UnitPriceWithoutTax>1500.00</UnitPriceWithoutTax><TotalCost>1500.00</TotalCost><GrossAmount>1500.00</GrossAmount></InvoiceLine></Items>\n' +
+'    </Invoice>\n' +
+'  </Invoices>\n' +
+'</fe:Facturae>';
+
+  var FA_BAD = FA_OK
+    .replace('<TaxIdentificationNumber>A87654321</TaxIdentificationNumber>', '<TaxIdentificationNumber>A8765432</TaxIdentificationNumber>')
+    .replace('<InvoiceDocumentType>FC</InvoiceDocumentType>', '<InvoiceDocumentType>XX</InvoiceDocumentType>')
+    .replace('<TaxAmount><TotalAmount>315.00</TotalAmount></TaxAmount>', '<TaxAmount><TotalAmount>300.00</TotalAmount></TaxAmount>')
+    .replace('<TotalTaxOutputs>315.00</TotalTaxOutputs>', '<TotalTaxOutputs>300.00</TotalTaxOutputs>')
+    .replace('<InvoiceTotal>1815.00</InvoiceTotal>', '<InvoiceTotal>1800.00</InvoiceTotal>')
+    .replace('<GrossAmount>1500.00</GrossAmount>', '<GrossAmount>1400.00</GrossAmount>');
+
+  var VF_OK = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+'<RegistroAlta xmlns="https://www2.agenciatributaria.gob.es/static_files/common/internet/dep/aplicaciones/es/aeat/tike/cont/ws/SuministroInformacion.xsd">\n' +
+'  <IDFactura>\n' +
+'    <IDEmisorFactura>89890001K</IDEmisorFactura>\n' +
+'    <NumSerieFactura>12345678/G33</NumSerieFactura>\n' +
+'    <FechaExpedicionFactura>01-01-2024</FechaExpedicionFactura>\n' +
+'  </IDFactura>\n' +
+'  <NombreRazonEmisor>Estudio Bruma SL</NombreRazonEmisor>\n' +
+'  <TipoFactura>F1</TipoFactura>\n' +
+'  <DescripcionOperacion>Reforma de local comercial</DescripcionOperacion>\n' +
+'  <Desglose><DetalleDesglose><Impuesto>01</Impuesto><ClaveRegimen>01</ClaveRegimen><CalificacionOperacion>S1</CalificacionOperacion><TipoImpositivo>21</TipoImpositivo><BaseImponibleOimporteNoSujeto>58.81</BaseImponibleOimporteNoSujeto><CuotaRepercutida>12.35</CuotaRepercutida></DetalleDesglose></Desglose>\n' +
+'  <CuotaTotal>12.35</CuotaTotal>\n' +
+'  <ImporteTotal>123.45</ImporteTotal>\n' +
+'  <Encadenamiento><PrimerRegistro>S</PrimerRegistro></Encadenamiento>\n' +
+'  <FechaHoraHusoGenRegistro>2024-01-01T19:20:30+01:00</FechaHoraHusoGenRegistro>\n' +
+'  <TipoHuella>01</TipoHuella>\n' +
+'  <Huella>3C464DAF61ACB827C65FDA19F352A4E3BDC2C640E9E9FC4CC058073F38F12F60</Huella>\n' +
+'</RegistroAlta>';
+
+  var VF_BAD = VF_OK
+    .replace('<FechaExpedicionFactura>01-01-2024</FechaExpedicionFactura>', '<FechaExpedicionFactura>01/01/2024</FechaExpedicionFactura>')
+    .replace('<CuotaTotal>12.35</CuotaTotal>', '<CuotaTotal>12.3</CuotaTotal>')
+    .replace('<FechaHoraHusoGenRegistro>2024-01-01T19:20:30+01:00</FechaHoraHusoGenRegistro>', '<FechaHoraHusoGenRegistro>2024-01-01T19:20:30</FechaHoraHusoGenRegistro>')
+    .replace('<Huella>3C464DAF61ACB827C65FDA19F352A4E3BDC2C640E9E9FC4CC058073F38F12F60</Huella>', '<Huella>3C464DAF61ACB827C65FDA19F352A4E3BDC2C640E9E9FC4CC058073F38F12F61</Huella>');
+
+  function loadSample(xml, label) {
+    $('xmlIn').value = xml;
+    $('fileName').textContent = label;
+    handleText(xml);
+  }
+  $('demoFaOk').addEventListener('click', function () { loadSample(FA_OK, 'Ejemplo: Facturae válido'); });
+  $('demoFaBad').addEventListener('click', function () { loadSample(FA_BAD, 'Ejemplo: Facturae con errores'); });
+  $('demoVfOk').addEventListener('click', function () { loadSample(VF_OK, 'Ejemplo: registro Verifactu válido (huella oficial AEAT)'); });
+  $('demoVfBad').addEventListener('click', function () { loadSample(VF_BAD, 'Ejemplo: registro Verifactu con errores'); });
+
+  var q = new URLSearchParams(location.search);
+  if (q.get('sample') === 'facturae-bad') { loadSample(FA_BAD, 'Ejemplo: Facturae con errores'); }
+  else if (q.get('sample') === 'facturae') { loadSample(FA_OK, 'Ejemplo: Facturae válido'); }
+  else if (q.get('sample') === 'verifactu') { loadSample(VF_OK, 'Ejemplo: registro Verifactu válido (huella oficial AEAT)'); }
+  else if (q.get('sample') === 'verifactu-bad') { loadSample(VF_BAD, 'Ejemplo: registro Verifactu con errores'); }
+
+  window.__vfcheck = { extract: extract, check: check, parse: parseXml };
+})();
+</script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="es" data-report-target="#checkResult" data-cta-href="https://jwrkh0943-ctrl.github.io/es-calc/" data-cta-label="Ver calculadoras" data-cta-note="Gratis, sin registro"></script>
+</body>
+</html>
