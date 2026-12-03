@@ -453,6 +453,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var nf = new Intl.NumberFormat('es-CL', { maximumFractionDigits: 0 });
   var n2 = new Intl.NumberFormat('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var n4 = new Intl.NumberFormat('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 4 });
 
   var YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028];
 
@@ -486,7 +487,7 @@
 
     $('bh-formula').textContent = (mode === 'bruto')
       ? 'Retención = ' + clp(r.bruto) + ' × ' + pct(rate) + ' = ' + clp(r.ret) + ' · Líquido = ' + clp(r.bruto) + ' − ' + clp(r.ret) + ' = ' + clp(r.liq)
-      : 'Bruto = ' + clp(monto) + ' ÷ ' + n2.format(1 - rate) + ' = ' + clp(r.bruto) + ' · Retención = ' + clp(r.bruto) + ' × ' + pct(rate) + ' = ' + clp(r.ret);
+      : 'Bruto = ' + clp(monto) + ' ÷ ' + n4.format(1 - rate) + ' = ' + clp(r.bruto) + ' · Retención = ' + clp(r.bruto) + ' × ' + pct(rate) + ' = ' + clp(r.ret);
 
     var note = $('bh-note-text');
     var y = currentYear();
