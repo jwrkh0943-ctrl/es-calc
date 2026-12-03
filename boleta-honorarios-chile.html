@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="es" data-site="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boleta de honorarios 2026: retención 15,25 % y cálculo inverso (2027: 16 %) | Cifra Lab</title>
+<meta name="description" content="Calcula la retención de tu boleta de honorarios en Chile con la tasa del SII: 15,25 % en 2026, 16 % en 2027 y 17 % en 2028. Del bruto al líquido y del líquido al bruto, con la proyección anual de 12 boletas. Gratis, sin registro y en tu navegador.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/es-calc/boleta-honorarios-chile.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#0f4c81">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cifra Lab">
+<meta property="og:title" content="Boleta de honorarios 2026: retención 15,25 % y cálculo inverso">
+<meta property="og:description" content="Cuánto recibes realmente por una boleta de honorarios en 2026 y cuánto cambia en 2027 con la tasa del 16 %. Del líquido al bruto incluido.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/es-calc/boleta-honorarios-chile.html">
+<meta property="og:locale" content="es_CL">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c81'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%E2%82%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Calculadora de boleta de honorarios 2026-2028 (Chile)",
+  "url":"https://jwrkh0943-ctrl.github.io/es-calc/boleta-honorarios-chile.html",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Cualquier navegador",
+  "inLanguage":"es-CL",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},
+  "description":"Calcula la retención de la boleta de honorarios con la tasa del SII de cada año comercial (15,25 % en 2026, 16 % en 2027 y 17 % en 2028), del monto bruto al líquido y del líquido al bruto, con la proyección anual de 12 boletas.",
+  "featureList":["Retención 2026 del 15,25 % (Ley 21.133)","Cálculo inverso: del líquido al bruto","Tasas 2020-2028 del SII","Proyección anual de 12 boletas","Comparación 2025 / 2026 / 2027 / 2028","Retención o PPM: quién paga"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Cifra Lab","item":"https://jwrkh0943-ctrl.github.io/es-calc/"},
+    {"@type":"ListItem","position":2,"name":"Boleta de honorarios (Chile)","item":"https://jwrkh0943-ctrl.github.io/es-calc/boleta-honorarios-chile.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {
+      "@type":"Question",
+      "name":"¿Cuánto me retienen de una boleta de honorarios en 2026?",
+      "acceptedAnswer":{"@type":"Answer","text":"El 15,25 % del monto bruto. Por una boleta de 100.000 pesos el SII retiene 15.250 y quien emite recibe 84.750. En 2027 la tasa sube al 16 % (84.000 líquidos por 100.000 brutos) y en 2028 llega al 17 %. Es el aumento gradual que fijó la Ley 21.133 de 2019."}
+    },
+    {
+      "@type":"Question",
+      "name":"Si acordé un monto líquido, ¿por cuánto emito la boleta?",
+      "acceptedAnswer":{"@type":"Answer","text":"Se divide el líquido que quieres recibir por 0,8475 en 2026 (1 menos 0,1525) y se redondea al peso. Para recibir 1.000.000 líquidos hay que emitir por 1.179.941 pesos, con una retención de 179.941. En 2027 el divisor es 0,84."}
+    },
+    {
+      "@type":"Question",
+      "name":"¿La retención es el impuesto final que pago?",
+      "acceptedAnswer":{"@type":"Answer","text":"No. La retención es un pago provisional: se descuenta como crédito en la Operación Renta de abril del año siguiente, junto con todos tus honorarios del año. Si tu impuesto anual resulta menor que lo retenido, el SII te devuelve la diferencia; si es mayor, pagas la diferencia. Por eso dos boletas iguales pueden terminar con devoluciones distintas según tus otros ingresos y gastos."}
+    },
+    {
+      "@type":"Question",
+      "name":"¿Quién paga la retención: el que emite la boleta o el que la recibe?",
+      "acceptedAnswer":{"@type":"Answer","text":"El monto es el mismo, pero cambia quién lo entera. Si el receptor de la boleta retiene, él descuenta el 15,25 % y lo paga al fisco en el formulario 29; quien emite no declara nada por esa boleta. Si se marca la otra opción, quien emite paga el PPM por la misma tasa en su propio F29. En ambos casos el líquido que llega a la cuenta es igual."}
+    },
+    {
+      "@type":"Question",
+      "name":"¿La boleta de honorarios lleva IVA?",
+      "acceptedAnswer":{"@type":"Answer","text":"Los honorarios profesionales de una persona natural no están gravados con IVA, así que la boleta no suma 19 %. Lo que sí existe aparte es la cotización previsional obligatoria de los independientes, que el SII determina en la Operación Renta sobre los honorarios del año y que esta calculadora no incluye."}
+    },
+    {
+      "@type":"Question",
+      "name":"¿Qué pasa si emito boletas de terceros?",
+      "acceptedAnswer":{"@type":"Answer","text":"La boleta de terceros no cambia la tasa de retención del 15,25 %: el receptor sigue reteniendo sobre el bruto. Lo que cambia es la declaración: en la Operación Renta los honorarios aparecen a nombre de la persona por la que se emitió la boleta, y esa persona es la que usa el crédito. Por eso conviene revisar el detalle antes de firmar el formulario 22."}
+    },
+    {
+      "@type":"Question",
+      "name":"¿La tasa de 2026 se aplica a toda la boleta o solo a una parte?",
+      "acceptedAnswer":{"@type":"Answer","text":"A toda la boleta. La retención se calcula sobre el monto bruto de los honorarios pactados, sin tramos ni mínimos exentos, y se redondea al peso. El cambio de tasa es por fecha de emisión: una boleta emitida el 31 de diciembre de 2026 usa 15,25 % y una del 1 de enero de 2027 usa 16 %."}
+    },
+    {
+      "@type":"Question",
+      "name":"¿Cómo se calcula el líquido de un año completo?",
+      "acceptedAnswer":{"@type":"Answer","text":"Se retiene boleta por boleta, no sobre el total anual. Con 12 boletas de 1.000.000 brutos en 2026 la retención de cada una es 152.500 y el líquido anual es 10.170.000. La pequeña diferencia con calcular 15,25 % sobre 12.000.000 aparece solo cuando el redondeo al peso de cada boleta deja fracciones."}
+    }
+  ]
+}
+</script>
+<style>
+/* page-specific additions on top of styles.css */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;min-width:0}
+.panel h2{font-size:16.5px;margin-bottom:4px}
+.panel .sub{font-size:12.8px;color:var(--sub);margin-bottom:12px}
+.seg2{display:inline-flex;background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px;margin-bottom:12px;max-width:100%}
+.seg2 button{border:0;background:transparent;font:inherit;font-size:12.5px;font-weight:700;color:var(--sub);padding:7px 13px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.seg2 button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.money-row{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--sub);padding:4px 0}
+.money-row b{color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.copybar{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+.toast{font-size:12px;color:var(--good);font-weight:700;min-height:1em}
+.yeargrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:720px){.yeargrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.yc{background:var(--card-2);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-width:0}
+.yc .y{font-size:11.5px;font-weight:750;color:var(--sub);letter-spacing:.04em}
+.yc .v{font-size:17px;font-weight:820;letter-spacing:-.02em;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.yc .n{font-size:11.5px;color:var(--sub);margin-top:2px}
+.yc.is-on{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 13%,transparent)}
+.yc.is-on .y{color:var(--brand)}
+.rtbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.rtbl th,.rtbl td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.rtbl th:first-child,.rtbl td:first-child{text-align:left;white-space:normal}
+.rtbl thead th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--sub);font-weight:750}
+.rtbl tr.is-on td{background:var(--brand-soft);font-weight:750}
+.rtbl tr.is-on td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
+.note-ok{display:flex;gap:8px;font-size:12.5px;line-height:1.55;color:var(--ink-2);background:var(--good-soft);border:1px solid color-mix(in srgb,var(--good) 25%,transparent);border-radius:11px;padding:9px 12px;margin-top:10px}
+.note-warn{display:flex;gap:8px;font-size:12.5px;line-height:1.55;color:var(--ink-2);background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:11px;padding:9px 12px;margin-top:10px}
+.formula-box{font-size:13px;line-height:1.7;background:var(--card-2);border:1px solid var(--line);border-radius:11px;padding:11px 13px;margin-top:10px;overflow-wrap:anywhere}
+.formula-box code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;background:rgba(15,76,129,.07);padding:1px 5px;border-radius:5px}
+.srctbl td,.srctbl th{text-align:left;white-space:normal;font-size:13px}
+#bhResult,#proj,#cmp,#tbl,#faq{scroll-margin-top:78px}
+@media(max-width:560px){.result-head .rh-value{font-size:clamp(26px,8vw,34px)}}
+</style>
+</head>
+<body data-site="es">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">€</span><span class="full">Cifra Lab</span></a>
+    <nav class="nav" aria-label="Menú principal">
+      <a href="index.html">Inicio</a>
+      <a href="calculadora-autonomo.html"><span class="nav-long">Autónomo</span><span class="nav-tiny">Autón.</span></a>
+      <a href="calculadora-iva-margen.html"><span class="nav-long">IVA y margen</span><span class="nav-tiny">IVA</span></a>
+      <a href="verifactu-checker.html"><span class="nav-long">Verifactu</span><span class="nav-tiny">Verif.</span></a>
+      <a href="aguinaldo-finiquito-mexico.html"><span class="nav-long">Aguinaldo</span><span class="nav-tiny">Aguin.</span></a>
+      <a href="prima-servicios-2026-colombia.html"><span class="nav-long">Prima 42 h</span><span class="nav-tiny">Prima</span></a>
+      <a href="boleta-honorarios-chile.html"><span class="nav-long">Boleta Chile</span><span class="nav-tiny">Boleta</span></a>
+      <a href="boleta-honorarios-chile.html" aria-current="page"><span class="nav-long">Boleta Chile</span><span class="nav-tiny">Boleta</span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Chile · Ley 21.133 · tasas del SII por año comercial</span>
+    <h1>Cuánto te queda de tu <span class="hl">boleta de honorarios</span> en 2026 y en 2027.</h1>
+    <p class="lede">
+      La retención de honorarios sube cada año: 14,5 % en 2025, <b>15,25 % en 2026</b>, <b>16 % en 2027</b> y 17 % en 2028.
+      Aquí ves el líquido que llega a tu cuenta por una boleta, cuánto tienes que emitir si acordaste un monto líquido,
+      y cuánto cambia tu año completo de 12 boletas cuando la tasa sube en enero.
+    </p>
+    <div class="hero-meta">
+      <span>🇨🇱 2026: 15,25 % · 2027: 16 % · 2028: 17 %</span>
+      <span>🔒 Todo se calcula en tu navegador</span>
+      <span>📅 Tasas revisadas el 3 de diciembre de 2026</span>
+    </div>
+  </section>
+
+  <div class="answer" role="note">
+    <div class="big"><small>Boleta de $100.000</small>$84.750</div>
+    <div class="txt">
+      En 2026 el SII retiene <b>15.250 pesos</b> de una boleta de 100.000 brutos, así que recibes <b>84.750</b>.
+      En 2027, con el 16 %, la misma boleta deja <b>84.000</b>. Si lo que acordaste con tu cliente fue el líquido,
+      hay que <b>inflar el bruto</b>: para recibir 100.000 en 2026 la boleta debe decir 117.994.
+    </div>
+  </div>
+
+  <section class="section" id="calc">
+    <h2>1 · Del bruto al líquido, y del líquido al bruto</h2>
+    <p class="sub">Elige el año comercial y escribe el monto en la dirección que tengas. El resultado se recalcula mientras escribes.</p>
+
+    <div class="calc-wrap">
+      <div class="panel">
+        <div class="seg2" role="group" aria-label="Sentido del cálculo">
+          <button type="button" id="modeBruto" aria-pressed="true" data-mode="bruto">Tengo el monto bruto</button>
+          <button type="button" id="modeLiq" aria-pressed="false" data-mode="liq">Quiero recibir un líquido</button>
+        </div>
+
+        <div class="field">
+          <label for="bh-year">Año comercial de la boleta</label>
+          <div class="input-row">
+            <select id="bh-year">
+              <option value="2025">2025 · 14,50 %</option>
+              <option value="2026" selected>2026 · 15,25 %</option>
+              <option value="2027">2027 · 16,00 %</option>
+              <option value="2028">2028 · 17,00 %</option>
+            </select>
+          </div>
+          <p class="field-note">Se aplica por fecha de emisión: la boleta del 31 de diciembre de 2026 usa 15,25 % y la del 1 de enero de 2027, 16 %.</p>
+        </div>
+
+        <div class="field">
+          <label for="bh-monto" id="bh-label">Monto bruto de la boleta</label>
+          <div class="input-row">
+            <input id="bh-monto" type="number" inputmode="numeric" value="1000000" min="0" step="1000">
+            <span class="unit">CLP</span>
+          </div>
+          <p class="field-note" id="bh-hint">El monto que escribes en la boleta, antes de la retención.</p>
+          <div class="chips">
+            <button type="button" class="chip" data-set="bh-monto" data-val="100000">$100.000</button>
+            <button type="button" class="chip" data-set="bh-monto" data-val="500000">$500.000</button>
+            <button type="button" class="chip" data-set="bh-monto" data-val="1000000">$1.000.000</button>
+            <button type="button" class="chip" data-set="bh-monto" data-val="2500000">$2.500.000</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bh-quien">¿Quién entera la retención?</label>
+          <div class="input-row">
+            <select id="bh-quien">
+              <option value="receptor" selected>La retiene el receptor de la boleta (lo normal)</option>
+              <option value="emisor">La pago yo como PPM en mi F29</option>
+            </select>
+          </div>
+          <p class="field-note">El líquido no cambia; cambia quién declara y paga ese 15,25 % al fisco.</p>
+        </div>
+
+        <div class="copybar">
+          <button type="button" class="btn btn-sm" id="bh-copy">Copiar desglose</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="bh-share">Compartir enlace</button>
+          <span class="toast" id="bh-toast" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="card calc-card" id="bhResult" style="position:static">
+        <div class="result-head">
+          <div class="rh-label" id="bh-res-label">Recibes líquidos</div>
+          <div class="rh-value num" id="bh-liq">$847.500</div>
+          <div class="rh-sub" id="bh-res-sub">Boleta de $1.000.000 brutos · retención 15,25 %</div>
+          <div class="rh-pill" id="bh-pill">Retención: $152.500</div>
+        </div>
+        <div class="result-body">
+          <div class="kpis kpis-3" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+            <dl class="kpi"><dt>Bruto de la boleta</dt><dd class="num" id="bh-k-bruto">$1.000.000</dd></dl>
+            <dl class="kpi"><dt>Retención SII</dt><dd class="num neg" id="bh-k-ret">$152.500</dd></dl>
+            <dl class="kpi"><dt>Tasa efectiva</dt><dd class="num" id="bh-k-tasa">15,25 %</dd></dl>
+          </div>
+          <div class="formula-box" id="bh-formula">
+            Retención = $1.000.000 × 15,25 % = $152.500 · Líquido = $1.000.000 − $152.500 = $847.500
+          </div>
+          <div class="note-ok" id="bh-note-ok">
+            <span aria-hidden="true">✓</span>
+            <span id="bh-note-text">Ese líquido es el que llega a tu cuenta. La retención no se pierde: se descuenta como crédito en la Operación Renta de abril de 2027.</span>
+          </div>
+          <div class="note-warn" id="bh-note-warn" hidden>
+            <span aria-hidden="true">!</span>
+            <span id="bh-note-warn-text"></span>
+          </div>
+          <div style="margin-top:14px">
+            <div class="money-row"><span>Retención por 12 boletas iguales</span><b class="num" id="bh-y-ret">$1.830.000</b></div>
+            <div class="money-row"><span>Líquido del año (12 boletas)</span><b class="num" id="bh-y-liq">$10.170.000</b></div>
+            <div class="money-row"><span>Si la tasa fuera la de 2027 (16 %)</span><b class="num" id="bh-y-2027">$10.080.000</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cmp">
+    <h2>2 · El mismo bruto en cada año</h2>
+    <p class="sub">Con la misma boleta, esto es lo que recibes según el año comercial. La diferencia entre 2026 y 2027 es de 0,75 puntos.</p>
+    <div class="panel">
+      <div class="yeargrid" id="yearGrid"></div>
+      <div style="margin-top:12px;font-size:12.5px;color:var(--sub)" id="cmpNote">Con un bruto de $1.000.000, pasar de 2025 a 2028 cuesta $25.000 por boleta; en 12 boletas, $300.000 al año.</div>
+    </div>
+  </section>
+
+  <section class="section" id="tbl">
+    <h2>3 · Tabla de tasas del SII (2020–2028)</h2>
+    <p class="sub">Aumento gradual de la Ley 21.133: 0,75 puntos por año hasta 2027 y 1 punto en 2028.</p>
+    <div class="tbl-wrap">
+      <table class="rtbl">
+        <thead>
+          <tr><th>Año comercial</th><th>Tasa</th><th>Líquido por $1.000.000</th><th>Retención</th><th>Bruto para $1.000.000 líquidos</th></tr>
+        </thead>
+        <tbody id="rateBody"></tbody>
+      </table>
+    </div>
+    <p class="field-note" style="margin-top:8px">Montos redondeados al peso. El SII publica la tabla por año comercial y aplica la tasa vigente al momento de emitir la boleta electrónica.</p>
+  </section>
+
+  <section class="section" id="proj">
+    <h2>4 · Tu año completo: 12 boletas</h2>
+    <p class="sub">Si emites una boleta del mismo monto cada mes, así queda el año. Sirve para presupuestar el 2027 antes de que suba la tasa.</p>
+    <div class="panel">
+      <div class="field" style="max-width:320px">
+        <label for="bh-month">Boleta mensual (bruta)</label>
+        <div class="input-row">
+          <input id="bh-month" type="number" inputmode="numeric" value="1000000" min="0" step="1000">
+          <span class="unit">CLP</span>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="rtbl" style="margin-top:6px">
+          <thead><tr><th>Año</th><th>Líquido al mes</th><th>Líquido al año</th><th>Retenido al año</th><th>Diferencia vs. 2026</th></tr></thead>
+          <tbody id="projBody"></tbody>
+        </table>
+      </div>
+      <div class="note-warn" id="projWarn" hidden>
+        <span aria-hidden="true">!</span>
+        <span id="projWarnText"></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>5 · Cómo funciona la retención (y qué no calcula esta página)</h2>
+    <div class="prose">
+      <p>
+        Al emitir una boleta de honorarios electrónica, el sistema del SII calcula la retención sobre el <b>monto bruto</b> de los honorarios.
+        Esa retención es un <b>pago provisional</b> del impuesto a la renta: no es un impuesto adicional que se pierde, sino un abono que
+        se descuenta en la Operación Renta del año siguiente junto con todos los honorarios del año.
+      </p>
+      <p>
+        La tasa no depende de tu tramo de renta ni de cuánto ganes: es la misma para todos y va subiendo por año comercial. En 2026 es
+        el 15,25 %, en 2027 el 16 % y en 2028 el 17 %, cuando termina el aumento gradual de la Ley 21.133. Por eso una boleta emitida el
+        31 de diciembre y otra del 1 de enero del año siguiente, por el mismo monto, dejan líquidos distintos.
+      </p>
+      <p>
+        Quedan fuera de esta calculadora tres cosas que conviene tener presentes: la <b>cotización previsional obligatoria</b> de los
+        trabajadores independientes (el SII la determina en la Operación Renta sobre los honorarios del año, con cobertura desde el 1 de
+        julio), el <b>impuesto anual</b> que resulte de sumar todos tus ingresos y gastos, y el <b>IVA</b>, que en honorarios profesionales
+        de personas naturales no se aplica.
+      </p>
+      <div class="callout" style="margin-top:14px">
+        <b>Si acordaste el líquido:</b> el divisor es 1 menos la tasa. En 2026, <code>líquido ÷ 0,8475</code>; en 2027, <code>líquido ÷ 0,84</code>.
+        El resultado se redondea al peso hacia arriba si hace falta, para que el líquido que recibas no quede por debajo de lo pactado.
+      </div>
+    </div>
+  </section>
+
+  <section class="section faq" id="faq">
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿Cuánto me retienen de una boleta de honorarios en 2026?</summary>
+      <p>El 15,25 % del monto bruto. Por una boleta de 100.000 pesos el SII retiene 15.250 y quien emite recibe 84.750. En 2027 la tasa sube al 16 % (84.000 líquidos por 100.000 brutos) y en 2028 llega al 17 %.</p>
+    </details>
+    <details>
+      <summary>Si acordé un monto líquido, ¿por cuánto emito la boleta?</summary>
+      <p>Se divide el líquido que quieres recibir por 0,8475 en 2026 (1 − 0,1525) y se redondea al peso. Para recibir 1.000.000 líquidos hay que emitir por 1.179.941 pesos, con una retención de 179.941. En 2027 el divisor es 0,84.</p>
+    </details>
+    <details>
+      <summary>¿La retención es el impuesto final que pago?</summary>
+      <p>No. La retención es un pago provisional: se descuenta como crédito en la Operación Renta de abril del año siguiente, junto con todos tus honorarios del año. Si tu impuesto anual resulta menor que lo retenido, el SII te devuelve la diferencia; si es mayor, pagas la diferencia.</p>
+    </details>
+    <details>
+      <summary>¿Quién paga la retención: el que emite la boleta o el que la recibe?</summary>
+      <p>El monto es el mismo, pero cambia quién lo entera. Si el receptor de la boleta retiene, él descuenta el 15,25 % y lo paga al fisco en el formulario 29; quien emite no declara nada por esa boleta. Si se marca la otra opción, quien emite paga el PPM por la misma tasa en su propio F29.</p>
+    </details>
+    <details>
+      <summary>¿La boleta de honorarios lleva IVA?</summary>
+      <p>Los honorarios profesionales de una persona natural no están gravados con IVA, así que la boleta no suma 19 %. Lo que sí existe aparte es la cotización previsional obligatoria de los independientes, que el SII determina en la Operación Renta.</p>
+    </details>
+    <details>
+      <summary>¿Qué pasa si emito boletas de terceros?</summary>
+      <p>La boleta de terceros no cambia la tasa: el receptor sigue reteniendo sobre el bruto. Lo que cambia es la declaración, porque en la Operación Renta los honorarios aparecen a nombre de la persona por la que se emitió la boleta, y esa persona es la que usa el crédito.</p>
+    </details>
+    <details>
+      <summary>¿La tasa de 2026 se aplica a toda la boleta o solo a una parte?</summary>
+      <p>A toda la boleta. La retención se calcula sobre el monto bruto, sin tramos ni mínimos exentos, y se redondea al peso. El cambio de tasa es por fecha de emisión.</p>
+    </details>
+    <details>
+      <summary>¿Cómo se calcula el líquido de un año completo?</summary>
+      <p>Se retiene boleta por boleta, no sobre el total anual. Con 12 boletas de 1.000.000 brutos en 2026 la retención de cada una es 152.500 y el líquido anual es 10.170.000.</p>
+    </details>
+  </section>
+
+  <section class="section">
+    <h2>Fuentes y fecha de revisión</h2>
+    <div class="tbl-wrap">
+      <table class="rtbl srctbl">
+        <thead><tr><th>Dato</th><th>Fuente oficial</th><th>Revisado</th></tr></thead>
+        <tbody>
+          <tr><td>Tasa 2026: 15,25 % y calendario hasta 17 % en 2028</td><td><a href="https://www.sii.cl/destacados/boletas_honorarios/aumento_gradual.html" target="_blank" rel="noopener">SII · Aumento gradual de retención de honorarios</a></td><td>2026-12-03</td></tr>
+          <tr><td>Anuncio oficial de la tasa 2026 y ejemplo de $100.000</td><td><a href="https://www.sii.cl/noticias/2025/261225noti01smn.htm" target="_blank" rel="noopener">SII · Noticia del 26-12-2025</a></td><td>2026-12-03</td></tr>
+          <tr><td>Tasas por año comercial (2020–2027)</td><td><a href="https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_7297.htm" target="_blank" rel="noopener">SII · Preguntas frecuentes (actualizado 01-04-2026)</a></td><td>2026-12-03</td></tr>
+          <tr><td>Tasa provisional y boleta electrónica</td><td><a href="https://www.sii.cl/preguntas_frecuentes/declaracion_renta/001_140_3611.htm" target="_blank" rel="noopener">SII · Tasa provisional de retención</a></td><td>2026-12-03</td></tr>
+          <tr><td>Cotización obligatoria de independientes</td><td><a href="https://previsionsocial.gob.cl/ley-honorarios/" target="_blank" rel="noopener">Subsecretaría de Previsión Social · Ley Honorarios</a></td><td>2026-12-03</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="font-size:12.5px;color:var(--sub);max-width:75ch;margin-top:10px">
+      Cifra Lab es una herramienta independiente y no tiene relación con el SII. Los cálculos son referenciales: la retención definitiva
+      la determina el SII al emitir la boleta y se regulariza en la Operación Renta. No es asesoría tributaria.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Calculadoras</h4>
+        <ul>
+          <li><a href="calculadora-autonomo.html">Calculadora de autónomo (cuota + IRPF)</a></li>
+          <li><a href="calculadora-iva-margen.html">Calculadora de IVA y margen</a></li>
+          <li><a href="boleta-honorarios-chile.html">Boleta de honorarios (Chile)</a></li>
+          <li><a href="aguinaldo-finiquito-mexico.html">Aguinaldo y finiquito (México)</a></li>
+          <li><a href="prima-servicios-2026-colombia.html">Prima de servicios y 42 h (Colombia)</a></li>
+          <li><a href="verifactu-checker.html">Verificador Verifactu</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Otras herramientas gratis</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">Cifra Lab · todas las calculadoras</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/de-rechner/" hreflang="de">Rechenwerk (alemán)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/jp-calc/" hreflang="ja">手取り計算ラボ (japonés)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/taxcheck-kr/" hreflang="ko">세금체크 KR (coreano)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">B2B Calc Lab (inglés)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Este sitio</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/privacy.html">Privacidad</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/" hreflang="ko">Tools Lab (portada)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/" hreflang="en">Trade Lab — CBAM y EUDR</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">© 2026 Cifra Lab · Cifras revisadas en diciembre de 2026. Sin cuentas, sin servidor: las páginas son archivos estáticos y tus datos no salen del navegador.</p>
+    <p class="legal">Los importes son estimaciones orientativas y no constituyen asesoramiento fiscal, laboral ni jurídico.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  /* ==== ENGINE (pure) ==== */
+  var RATES = { 2020: 0.1075, 2021: 0.115, 2022: 0.1225, 2023: 0.13, 2024: 0.1375, 2025: 0.145, 2026: 0.1525, 2027: 0.16, 2028: 0.17 };
+
+  /* Del bruto: retención redondeada al peso, líquido = bruto − retención */
+  function fromBruto(bruto, rate) {
+    var b = Math.max(0, Math.round(bruto));
+    var ret = Math.round(b * rate);
+    return { bruto: b, rate: rate, ret: ret, liq: b - ret };
+  }
+  /* Del líquido: bruto = líquido ÷ (1 − tasa), redondeado; se sube 1 peso si el líquido queda corto */
+  function fromLiquido(liq, rate) {
+    var l = Math.max(0, Math.round(liq));
+    var b = Math.round(l / (1 - rate));
+    var guard = 0;
+    while (b - Math.round(b * rate) < l && guard < 5) { b += 1; guard += 1; }
+    var ret = Math.round(b * rate);
+    return { bruto: b, rate: rate, ret: ret, liq: b - ret };
+  }
+  /* ==== END ENGINE ==== */
+
+  var $ = function (id) { return document.getElementById(id); };
+  var nf = new Intl.NumberFormat('es-CL', { maximumFractionDigits: 0 });
+  var n2 = new Intl.NumberFormat('es-CL', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  var YEARS = [2020, 2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028];
+
+  function num(v) {
+    if (v === null || v === undefined || v === '') { return 0; }
+    var n = Number(String(v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  function clp(n) { return '$' + nf.format(Math.round(n)); }
+  function pct(r) { return n2.format(r * 100) + ' %'; }
+
+  var mode = 'bruto';
+
+  function currentYear() { return Number($('bh-year').value); }
+
+  function render() {
+    var rate = RATES[currentYear()];
+    var monto = num($('bh-monto').value);
+    var r = (mode === 'bruto') ? fromBruto(monto, rate) : fromLiquido(monto, rate);
+
+    $('bh-res-label').textContent = (mode === 'bruto') ? 'Recibes líquidos' : 'Emite la boleta por';
+    $('bh-liq').textContent = (mode === 'bruto') ? clp(r.liq) : clp(r.bruto);
+    $('bh-res-sub').textContent = (mode === 'bruto')
+      ? 'Boleta de ' + clp(r.bruto) + ' brutos · retención ' + pct(rate)
+      : 'Para recibir ' + clp(monto) + ' líquidos · retención ' + pct(rate);
+    $('bh-pill').textContent = 'Retención: ' + clp(r.ret);
+
+    $('bh-k-bruto').textContent = clp(r.bruto);
+    $('bh-k-ret').textContent = clp(r.ret);
+    $('bh-k-tasa').textContent = r.bruto > 0 ? pct(r.ret / r.bruto) : pct(rate);
+
+    $('bh-formula').textContent = (mode === 'bruto')
+      ? 'Retención = ' + clp(r.bruto) + ' × ' + pct(rate) + ' = ' + clp(r.ret) + ' · Líquido = ' + clp(r.bruto) + ' − ' + clp(r.ret) + ' = ' + clp(r.liq)
+      : 'Bruto = ' + clp(monto) + ' ÷ ' + n2.format(1 - rate) + ' = ' + clp(r.bruto) + ' · Retención = ' + clp(r.bruto) + ' × ' + pct(rate) + ' = ' + clp(r.ret);
+
+    var note = $('bh-note-text');
+    var y = currentYear();
+    note.textContent = (y === 2026)
+      ? 'Ese líquido es el que llega a tu cuenta. La retención no se pierde: se descuenta como crédito en la Operación Renta de abril de 2027.'
+      : (y === 2027 ? 'Tasa de 2027: el mismo bruto deja 0,75 puntos menos que en 2026. El crédito se usa en la Operación Renta de abril de 2028.'
+        : (y === 2028 ? 'Tasa de 2028: es el último año del aumento gradual de la Ley 21.133. El crédito se usa en la Operación Renta de abril de 2029.'
+          : 'Tasa de 2025: la boleta emitida hasta el 31 de diciembre de 2025 usó este porcentaje.'));
+
+    var warn = $('bh-note-warn');
+    var wt = $('bh-note-warn-text');
+    if (mode === 'liq' && r.liq > Math.round(monto)) {
+      warn.hidden = false;
+      wt.textContent = 'Por el redondeo al peso, la boleta queda 1 peso por sobre el líquido pedido: recibirás ' + clp(r.liq) + ' en lugar de ' + clp(monto) + '.';
+    } else if (mode === 'liq' && r.liq < Math.round(monto)) {
+      warn.hidden = false;
+      wt.textContent = 'Atención: con este redondeo el líquido queda en ' + clp(r.liq) + '. Sube el bruto 1 peso para no quedar por debajo de lo pactado.';
+    } else {
+      warn.hidden = true;
+    }
+
+    $('bh-y-ret').textContent = clp(r.ret * 12);
+    $('bh-y-liq').textContent = clp(r.liq * 12);
+    $('bh-y-2027').textContent = clp(fromBruto(r.bruto, RATES[2027]).liq * 12);
+
+    $('bh-label').textContent = (mode === 'bruto') ? 'Monto bruto de la boleta' : 'Líquido que quieres recibir';
+    $('bh-hint').textContent = (mode === 'bruto')
+      ? 'El monto que escribes en la boleta, antes de la retención.'
+      : 'El monto que debe llegar a tu cuenta después de la retención.';
+
+    renderYearGrid(r.bruto);
+    renderProjection();
+    markRateRow();
+  }
+
+  function renderYearGrid(bruto) {
+    var base = fromBruto(bruto, RATES[2026]).liq;
+    var html = '';
+    [2025, 2026, 2027, 2028].forEach(function (y) {
+      var r = fromBruto(bruto, RATES[y]);
+      html += '<div class="yc' + (y === currentYear() ? ' is-on' : '') + '">'
+        + '<div class="y">' + y + '</div>'
+        + '<div class="v num">' + clp(r.liq) + '</div>'
+        + '<div class="n">' + pct(RATES[y]) + ' · ret. ' + clp(r.ret) + '</div>'
+        + '</div>';
+    });
+    $('yearGrid').innerHTML = html;
+    var diff = base - fromBruto(bruto, RATES[2028]).liq;
+    $('cmpNote').textContent = 'Con un bruto de ' + clp(bruto) + ', pasar de 2026 a 2028 cuesta ' + clp(diff) + ' por boleta; en 12 boletas, ' + clp(diff * 12) + ' al año.';
+  }
+
+  function renderProjection() {
+    var m = Math.max(0, Math.round(num($('bh-month').value)));
+    var base = fromBruto(m, RATES[2026]).liq * 12;
+    var html = '';
+    [2025, 2026, 2027, 2028].forEach(function (y) {
+      var r = fromBruto(m, RATES[y]);
+      var yearLiq = r.liq * 12;
+      var d = yearLiq - base;
+      html += '<tr' + (y === 2026 ? ' class="is-on"' : '') + '>'
+        + '<td>' + y + '</td>'
+        + '<td class="num">' + clp(r.liq) + '</td>'
+        + '<td class="num">' + clp(yearLiq) + '</td>'
+        + '<td class="num">' + clp(r.ret * 12) + '</td>'
+        + '<td class="num">' + (d === 0 ? '—' : (d > 0 ? '+' : '−') + clp(Math.abs(d))) + '</td>'
+        + '</tr>';
+    });
+    $('projBody').innerHTML = html;
+    var diff = base - fromBruto(m, RATES[2027]).liq * 12;
+    var pw = $('projWarn');
+    if (m > 0 && diff > 0) {
+      pw.hidden = false;
+      $('projWarnText').textContent = 'Si no cambias el precio, en 2027 tu año de 12 boletas deja ' + clp(diff) + ' menos que en 2026. Para mantener el mismo líquido anual hay que subir la boleta mensual a ' + clp(fromLiquido(fromBruto(m, RATES[2026]).liq, RATES[2027]).bruto) + '.';
+    } else {
+      pw.hidden = true;
+    }
+  }
+
+  function renderTable() {
+    var html = '';
+    YEARS.forEach(function (y) {
+      var r = fromBruto(1000000, RATES[y]);
+      var inv = fromLiquido(1000000, RATES[y]);
+      html += '<tr' + (y === currentYear() ? ' class="is-on"' : '') + '>'
+        + '<td>' + y + '</td>'
+        + '<td class="num">' + pct(RATES[y]) + '</td>'
+        + '<td class="num">' + clp(r.liq) + '</td>'
+        + '<td class="num">' + clp(r.ret) + '</td>'
+        + '<td class="num">' + clp(inv.bruto) + '</td>'
+        + '</tr>';
+    });
+    $('rateBody').innerHTML = html;
+  }
+  function markRateRow() { renderTable(); }
+
+  function setMode(m) {
+    mode = m;
+    $('modeBruto').setAttribute('aria-pressed', String(m === 'bruto'));
+    $('modeLiq').setAttribute('aria-pressed', String(m === 'liq'));
+    render();
+  }
+
+  function copy(text, toastId, msg) {
+    var done = function () { $('bh-toast').textContent = msg; setTimeout(function () { $('bh-toast').textContent = ''; }, 2600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallback(text, done); });
+    } else { fallback(text, done); }
+  }
+  function fallback(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
+  }
+
+  function report() {
+    var rate = RATES[currentYear()];
+    var r = (mode === 'bruto') ? fromBruto(num($('bh-monto').value), rate) : fromLiquido(num($('bh-monto').value), rate);
+    return 'Cifra Lab — Boleta de honorarios ' + currentYear() + ' (Ley 21.133)\n'
+      + 'Bruto: ' + clp(r.bruto) + '\n'
+      + 'Retención (' + pct(rate) + '): ' + clp(r.ret) + '\n'
+      + 'Líquido: ' + clp(r.liq) + '\n'
+      + '12 boletas: líquido ' + clp(r.liq * 12) + ' · retenido ' + clp(r.ret * 12) + '\n'
+      + 'https://jwrkh0943-ctrl.github.io/es-calc/boleta-honorarios-chile.html';
+  }
+
+  function shareUrl() {
+    var q = new URLSearchParams();
+    q.set('monto', $('bh-monto').value);
+    q.set('year', $('bh-year').value);
+    q.set('modo', mode);
+    q.set('mensual', $('bh-month').value);
+    return location.origin + location.pathname + '?' + q.toString();
+  }
+
+  $('bh-monto').addEventListener('input', render);
+  $('bh-month').addEventListener('input', renderProjection);
+  $('bh-year').addEventListener('change', function () { renderTable(); render(); });
+  $('bh-quien').addEventListener('change', render);
+  $('modeBruto').addEventListener('click', function () { setMode('bruto'); });
+  $('modeLiq').addEventListener('click', function () { setMode('liq'); });
+  $('bh-copy').addEventListener('click', function () { copy(report(), 'bh-toast', 'Desglose copiado'); });
+  $('bh-share').addEventListener('click', function () {
+    var url = shareUrl();
+    if (navigator.share) {
+      navigator.share({ title: 'Boleta de honorarios — Cifra Lab', text: 'Mi líquido de honorarios', url: url }).catch(function () {});
+    } else { copy(url, 'bh-toast', 'Enlace copiado'); }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-set]'), function (b) {
+    b.addEventListener('click', function () {
+      $(b.getAttribute('data-set')).value = b.getAttribute('data-val');
+      render();
+    });
+  });
+
+  (function readParams() {
+    var q = new URLSearchParams(location.search);
+    if (q.get('monto')) { $('bh-monto').value = q.get('monto'); }
+    if (q.get('mensual')) { $('bh-month').value = q.get('mensual'); }
+    if (q.get('year') && RATES[q.get('year')]) { $('bh-year').value = q.get('year'); }
+    if (q.get('modo') === 'liq') { mode = 'liq'; $('modeBruto').setAttribute('aria-pressed', 'false'); $('modeLiq').setAttribute('aria-pressed', 'true'); }
+  })();
+
+  window.__bhon = { fromBruto: fromBruto, fromLiquido: fromLiquido, RATES: RATES };
+  renderTable();
+  render();
+})();
+</script>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="es" data-report-target="#bhResult" data-cta-href="https://jwrkh0943-ctrl.github.io/es-calc/aguinaldo-finiquito-mexico.html" data-cta-label="Calcular aguinaldo y finiquito" data-cta-note="Gratis, sin registro"></script>
+</body>
+</html>
