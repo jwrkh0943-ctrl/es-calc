@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="es" data-site="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calculadora de IVA 2026 y margen de un presupuesto | Cifra Lab</title>
+<meta name="description" content="Quita o añade el IVA (21 %, 10 %, 4 % o tu tipo) a cualquier importe, calcula el IVA a ingresar del trimestre (modelo 303) y comprueba el margen real de un presupuesto con horas, costes y retención de IRPF.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/es-calc/calculadora-iva-margen.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#0f4c81">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cifra Lab">
+<meta property="og:title" content="Calculadora de IVA 2026 y margen de un presupuesto">
+<meta property="og:description" content="Base ⇄ total con IVA, modelo 303 del trimestre y margen real de tu presupuesto con horas y retención.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/es-calc/calculadora-iva-margen.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c81'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%E2%82%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Calculadora de IVA y margen",
+  "url":"https://jwrkh0943-ctrl.github.io/es-calc/calculadora-iva-margen.html",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Cualquier navegador",
+  "inLanguage":"es-ES",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+  "description":"Convierte base imponible y total con IVA en los dos sentidos, calcula el IVA a ingresar del trimestre y el margen real de un presupuesto.",
+  "featureList":["IVA 21 %, 10 %, 4 % y tipo propio","Base a total y total a base","IVA a ingresar del trimestre (modelo 303)","Margen sobre precio con horas y costes","Comparación con el precio que ofrece el cliente"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"BreadcrumbList",
+  "itemListElement":[
+    {"@type":"ListItem","position":1,"name":"Cifra Lab","item":"https://jwrkh0943-ctrl.github.io/es-calc/"},
+    {"@type":"ListItem","position":2,"name":"IVA y margen","item":"https://jwrkh0943-ctrl.github.io/es-calc/calculadora-iva-margen.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"¿Cómo se quita el IVA a un precio?",
+     "acceptedAnswer":{"@type":"Answer","text":"Se divide el total entre 1 más el tipo. Con el 21 %, un total de 1.210 € son 1.000 € de base: 1.210 ÷ 1,21 = 1.000. El IVA son los 210 € de diferencia. Restar el 21 % al total (1.210 × 0,79) da 955,90 €, y eso es un error: el IVA se calcula sobre la base, no sobre el total."}},
+    {"@type":"Question","name":"¿Qué margen debo poner en un presupuesto?",
+     "acceptedAnswer":{"@type":"Answer","text":"Depende de tu estructura de costes, pero para servicios profesionales un margen del 40 % al 60 % sobre el precio es lo habitual, porque de ese margen salen tus horas no facturables, la gestoría y los meses sin trabajo. Un margen del 20 % deja muy poco colchón: cualquier retraso o cambio de alcance lo convierte en pérdida."}},
+    {"@type":"Question","name":"¿El IVA cuenta en el margen?",
+     "acceptedAnswer":{"@type":"Answer","text":"No. El IVA es un impuesto que cobras por cuenta de Hacienda y no es ingreso tuyo, así que el margen se calcula siempre sobre la base sin IVA. Lo mismo con la retención de IRPF: es un adelanto de tu impuesto, no un gasto, así que no reduce el margen, solo el dinero que cobras en el momento."}},
+    {"@type":"Question","name":"¿Cuándo presenta un autónomo el modelo 303?",
+     "acceptedAnswer":{"@type":"Answer","text":"Trimestralmente: del 1 al 20 de abril, julio, octubre y enero, salvo el cuarto trimestre, que se presenta del 1 al 30 de enero. Se declara el IVA repercutido en tus facturas menos el IVA soportado en tus gastos; si la diferencia es negativa, queda a compensar en los trimestres siguientes."}}
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">€</span><span class="full">Cifra Lab</span></a>
+    <nav class="nav" aria-label="Menú principal">
+      <a href="index.html">Inicio</a>
+      <a href="calculadora-autonomo.html">Autónomo</a>
+      <a href="calculadora-iva-margen.html" aria-current="page">IVA y margen</a>
+      <a class="opt" href="https://jwrkh0943-ctrl.github.io/">Más herramientas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>IVA · presupuestos · 2026</span>
+    <h1>El IVA no es tuyo. <span class="hl">El margen sí.</span></h1>
+    <p class="lede">
+      Dos cuentas que se hacen mal todo el tiempo: quitar el IVA de un total (no es restar el 21 %) y poner precio a un presupuesto sin saber cuánto te queda por hora.
+      Aquí tienes las dos, con el IVA a ingresar del trimestre incluido.
+    </p>
+    <div class="hero-meta">
+      <span>IVA 21 % · 10 % · 4 % · 0 %</span>
+      <span>Modelo 303 del trimestre</span>
+      <span>Retención de IRPF en el presupuesto</span>
+    </div>
+  </section>
+
+  <div class="answer" aria-live="polite">
+    <div class="big"><small>1.210 € con IVA son</small><span id="quick-base">1.000,00 €</span></div>
+    <div class="txt">
+      de base imponible y <b>210,00 €</b> de IVA al 21 %. Y si un presupuesto de <b>1.500 €</b> te cuesta 600 € en materiales y 20 horas,
+      trabajas a <b id="quick-hour">45,00 €</b> la hora de margen. Cambia las cifras abajo y lo verás con las tuyas.
+    </div>
+  </div>
+
+  <section class="section" id="iva">
+    <h2>1 · IVA de una factura</h2>
+    <p class="sub">Convierte en los dos sentidos y comprueba cuánto tienes que ingresar en el trimestre.</p>
+
+    <div class="calc-wrap">
+      <form class="card calc-card" id="iva-form" onsubmit="return false">
+        <div class="field">
+          <label for="iva-amount">Importe</label>
+          <div class="input-row">
+            <input id="iva-amount" type="number" min="0" max="10000000" step="10" value="1210" inputmode="decimal">
+            <span class="unit">€</span>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-set="iva-amount" data-val="100">100 €</button>
+            <button type="button" class="chip" data-set="iva-amount" data-val="1000">1.000 €</button>
+            <button type="button" class="chip" data-set="iva-amount" data-val="1210">1.210 €</button>
+            <button type="button" class="chip" data-set="iva-amount" data-val="5000">5.000 €</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="iva-type">Tipo de IVA</label>
+          <div class="input-row">
+            <select id="iva-type">
+              <option value="0.21" selected>21 % — tipo general</option>
+              <option value="0.10">10 % — reducido</option>
+              <option value="0.04">4 % — superreducido</option>
+              <option value="0">0 % — exento o no sujeto</option>
+              <option value="custom">Otro tipo (IVA de otro país)</option>
+            </select>
+          </div>
+          <div class="input-row" id="iva-custom-wrap" style="margin-top:7px" hidden>
+            <input id="iva-custom" type="number" min="0" max="30" step="0.5" value="19" inputmode="decimal" aria-label="Tipo de IVA personalizado en porcentaje">
+            <span class="unit">% de IVA</span>
+          </div>
+          <p class="field-note">España: 21 % general, 10 % reducido, 4 % superreducido. México 16 %, Argentina 21 %, Chile 19 %, Colombia 19 %, Perú 18 %.</p>
+        </div>
+
+        <div class="field">
+          <label id="dir-label">¿Qué importe tienes?</label>
+          <div class="chips" role="group" aria-labelledby="dir-label">
+            <button type="button" class="chip is-on" id="dir-total" aria-pressed="true">El total con IVA</button>
+            <button type="button" class="chip" id="dir-base" aria-pressed="false">La base sin IVA</button>
+          </div>
+          <p class="field-note" id="dir-note">Te damos la base y el IVA que van dentro de ese total.</p>
+        </div>
+
+        <details class="adv">
+          <summary>IVA del trimestre (modelo 303)</summary>
+          <div class="field">
+            <label for="iva-soportado">IVA soportado en tus gastos <span class="hint">del trimestre</span></label>
+            <div class="input-row">
+              <input id="iva-soportado" type="number" min="0" max="1000000" step="10" value="0" inputmode="decimal">
+              <span class="unit">€</span>
+            </div>
+            <p class="field-note">El IVA de tus compras y gastos del trimestre. Se resta del IVA que has cobrado.</p>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="iva-copy">Copiar</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="iva-share">Compartir</button>
+        </div>
+        <p class="field-note" id="iva-toast" style="min-height:18px;color:var(--good);font-weight:600"></p>
+      </form>
+
+      <div>
+        <div class="card result-card">
+          <div class="result-head">
+            <div class="rh-label" id="iva-rh-label">Total con IVA</div>
+            <div class="rh-value num" id="iva-r-total" aria-live="polite">—</div>
+            <div class="rh-sub" id="iva-r-sub">—</div>
+            <span class="rh-pill" id="iva-r-pill">—</span>
+          </div>
+          <div class="result-body">
+            <ul class="kpis">
+              <li class="kpi"><dt>Base imponible</dt><dd id="iva-k-base">—</dd></li>
+              <li class="kpi"><dt>Cuota de IVA</dt><dd id="iva-k-cuota">—</dd></li>
+              <li class="kpi"><dt>Total de la factura</dt><dd id="iva-k-total">—</dd></li>
+            </ul>
+            <table class="result-tbl">
+              <thead><tr><th scope="col">Concepto</th><th scope="col" class="r">Importe</th></tr></thead>
+              <tbody>
+                <tr><td>Base imponible<small>lo que realmente facturas</small></td><td class="r" id="iva-t-base">—</td></tr>
+                <tr><td>IVA <span id="iva-t-rate">21 %</span><small>va para Hacienda, no es ingreso</small></td><td class="r" id="iva-t-cuota">—</td></tr>
+                <tr class="total"><td>Total a cobrar</td><td class="r" id="iva-t-total">—</td></tr>
+                <tr><td>IVA soportado del trimestre</td><td class="r" id="iva-t-sop">—</td></tr>
+                <tr class="total"><td id="iva-t-303-label">A ingresar (modelo 303)</td><td class="r" id="iva-t-303">—</td></tr>
+              </tbody>
+            </table>
+            <div class="callout" id="iva-note">
+              <span class="ci" aria-hidden="true">💡</span>
+              <div id="iva-note-text">—</div>
+            </div>
+          </div>
+          <div class="result-foot">
+            <span>Tipos de IVA: Ley 37/1992, artículo 90 y siguientes.</span>
+            <span>El 303 se presenta hasta el día 20 del mes siguiente a cada trimestre.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="margen">
+    <h2>2 · Margen de un presupuesto</h2>
+    <p class="sub">Cuánto te queda de verdad después de materiales y horas, y si el precio que te ofrece el cliente te conviene.</p>
+
+    <div class="calc-wrap">
+      <form class="card calc-card" id="mar-form" onsubmit="return false">
+        <div class="field">
+          <label for="mar-cost">Coste directo <span class="hint">materiales, licencias, subcontratas</span></label>
+          <div class="input-row">
+            <input id="mar-cost" type="number" min="0" max="1000000" step="10" value="600" inputmode="decimal">
+            <span class="unit">€</span>
+          </div>
+          <p class="field-note">Solo lo que pagas por este trabajo. Tu tiempo va aparte, en las horas.</p>
+        </div>
+
+        <div class="field">
+          <label for="mar-hours">Horas que te va a llevar</label>
+          <div class="input-row">
+            <input id="mar-hours" type="number" min="0.5" max="2000" step="0.5" value="20" inputmode="decimal">
+            <span class="unit">horas</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mar-target">Margen que quieres <span class="hint">sobre el precio, no sobre el coste</span></label>
+          <div class="input-row">
+            <input id="mar-target" type="number" min="1" max="95" step="1" value="60" inputmode="decimal">
+            <span class="unit">% del precio</span>
+          </div>
+          <div class="chips">
+            <button type="button" class="chip" data-set="mar-target" data-val="30">30 %</button>
+            <button type="button" class="chip" data-set="mar-target" data-val="40">40 %</button>
+            <button type="button" class="chip" data-set="mar-target" data-val="50">50 %</button>
+            <button type="button" class="chip" data-set="mar-target" data-val="60">60 %</button>
+            <button type="button" class="chip" data-set="mar-target" data-val="70">70 %</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mar-iva">IVA que aplicarás</label>
+          <div class="input-row">
+            <select id="mar-iva">
+              <option value="0.21" selected>21 %</option>
+              <option value="0.10">10 %</option>
+              <option value="0.04">4 %</option>
+              <option value="0">Sin IVA (exento)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mar-ret">Retención de IRPF en la factura</label>
+          <div class="input-row">
+            <select id="mar-ret">
+              <option value="0.15" selected>15 %</option>
+              <option value="0.07">7 % — nuevo autónomo</option>
+              <option value="0">Sin retención</option>
+            </select>
+          </div>
+          <p class="field-note">Es un adelanto de tu IRPF: no baja el margen, solo el dinero que cobras ahora.</p>
+        </div>
+
+        <div class="field">
+          <label for="mar-offer">¿El cliente te ofrece un precio? <span class="hint">opcional, sin IVA</span></label>
+          <div class="input-row">
+            <input id="mar-offer" type="number" min="0" max="1000000" step="10" value="0" inputmode="decimal">
+            <span class="unit">€ sin IVA</span>
+          </div>
+          <p class="field-note">Déjalo en 0 si quieres calcular el precio desde el margen.</p>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="mar-copy">Copiar</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="mar-share">Compartir</button>
+        </div>
+        <p class="field-note" id="mar-toast" style="min-height:18px;color:var(--good);font-weight:600"></p>
+      </form>
+
+      <div>
+        <div class="card result-card">
+          <div class="result-head">
+            <div class="rh-label">Precio que deberías presupuestar</div>
+            <div class="rh-value num" id="mar-r-price" aria-live="polite">—</div>
+            <div class="rh-sub" id="mar-r-sub">—</div>
+            <span class="rh-pill">Sin IVA</span>
+          </div>
+          <div class="result-body">
+            <ul class="kpis">
+              <li class="kpi"><dt>Margen bruto</dt><dd id="mar-k-margin">—</dd></li>
+              <li class="kpi"><dt>Margen por hora</dt><dd id="mar-k-hour">—</dd></li>
+              <li class="kpi"><dt>Precio por hora</dt><dd id="mar-k-rate">—</dd></li>
+            </ul>
+            <table class="result-tbl">
+              <thead><tr><th scope="col">Concepto</th><th scope="col" class="r">Importe</th></tr></thead>
+              <tbody>
+                <tr><td>Coste directo</td><td class="r" id="mar-t-cost">—</td></tr>
+                <tr><td>Margen bruto<small id="mar-t-margin-sub"></small></td><td class="r" id="mar-t-margin">—</td></tr>
+                <tr class="total"><td>Precio sin IVA (base)</td><td class="r" id="mar-t-price">—</td></tr>
+                <tr><td>IVA <span id="mar-t-rate">21 %</span></td><td class="r" id="mar-t-iva">—</td></tr>
+                <tr><td>Total de la factura</td><td class="r" id="mar-t-total">—</td></tr>
+                <tr><td>Retención de IRPF<small>la ingresa tu cliente a tu nombre</small></td><td class="r" id="mar-t-ret">—</td></tr>
+                <tr class="total"><td>Dinero que cobras ahora</td><td class="r" id="mar-t-cash">—</td></tr>
+              </tbody>
+            </table>
+
+            <div class="callout" id="mar-offer-box" hidden>
+              <span class="ci" aria-hidden="true">⚖️</span>
+              <div id="mar-offer-text">—</div>
+            </div>
+            <div class="callout warn" id="mar-warn" hidden>
+              <span class="ci" aria-hidden="true">⚠️</span>
+              <div id="mar-warn-text">—</div>
+            </div>
+          </div>
+          <div class="result-foot">
+            <span>Margen sobre el precio de venta, no sobre el coste.</span>
+            <span>No incluye gastos fijos ni horas no facturables.</span>
+          </div>
+        </div>
+
+        <div class="cta-card">
+          <h3>Que el presupuesto y la factura salgan del mismo número</h3>
+          <p>Pasar el presupuesto a factura con el IVA, la retención y la numeración correctas es donde se pierden horas (y se cuelan errores). Estas herramientas lo automatizan y te avisan cuando toca presentar el 303.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-sm" href="https://www.holded.com/es/" target="_blank" rel="noopener nofollow" data-affiliate="holded">Probar Holded gratis →</a>
+            <a class="btn btn-ghost btn-sm" href="https://getquipu.com/" target="_blank" rel="noopener nofollow" data-affiliate="quipu">Ver Quipu →</a>
+          </div>
+          <p class="disclosure">Enlaces directos a la web de cada proveedor; hoy no cobramos comisión por ellos y ninguno ha revisado esta página.</p>
+          <p class="cta-hub"><a href="calculadora-autonomo.html">→ Calcular mi cuota de autónomo y mi IRPF</a> · <a href="https://jwrkh0943-ctrl.github.io/">todas las calculadoras</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section prose">
+    <h2>Por qué restar el 21 % al total está mal</h2>
+    <p>Es el error más común en un presupuesto: un total de 1.210 € y alguien hace 1.210 × 0,79 = 955,90 €. El IVA no se calcula sobre el total, se calcula sobre la base. La cuenta correcta divide:</p>
+    <div class="formula">Base = total ÷ (1 + tipo)  →  1.210 ÷ 1,21 = 1.000 €
+IVA  = total − base          →  1.210 − 1.000 = 210 €</div>
+    <p>La diferencia entre 955,90 € y 1.000 € no es un redondeo: son 44,10 € por cada 1.210 € facturados, y si lo repites todo el año acabas declarando menos ingresos de los que has tenido. Si quieres el IVA desde la base, es una multiplicación: 1.000 × 0,21 = 210 €.</p>
+
+    <h3>Margen sobre precio o sobre coste</h3>
+    <p>Un «margen del 60 %» puede significar dos cosas y llevarte a precios muy distintos. En un presupuesto se usa el margen sobre el precio de venta, que es el que responde a «de cada 100 € que cobro, cuántos me quedan»:</p>
+    <div class="formula">Precio = coste ÷ (1 − margen)   →  600 ÷ 0,40 = 1.500 € con margen del 60 %
+Margen € = precio − coste        →  1.500 − 600 = 900 €
+Margen por hora = 900 ÷ 20 h     →  45 €/hora</div>
+    <p>Si en cambio aplicaras el 60 % sobre el coste (600 × 1,6 = 960 €), tu margen real sería del 37,5 % y trabajarías a 18 € la hora. La diferencia entre las dos formas de decirlo es de 540 € en un solo presupuesto.</p>
+
+    <h3>Lo que el margen todavía no descuenta</h3>
+    <ul>
+      <li><strong>Gastos fijos:</strong> gestoría, seguros, software, teléfono. Salen de tu margen, no del coste directo.</li>
+      <li><strong>Horas no facturables:</strong> propuestas, reuniones, correos, formación. Si trabajas 40 horas y facturas 20, tu precio por hora real es la mitad.</li>
+      <li><strong>Impuestos:</strong> del margen sale el IRPF. Con un 60 % de margen y una base de 1.500 €, el IRPF se lleva una parte de esos 900 €.</li>
+      <li><strong>Riesgo:</strong> cambios de alcance, retrasos y revisiones. Un margen del 20 % no cubre una sola ronda de cambios.</li>
+    </ul>
+
+    <h3>IVA soportado y modelo 303</h3>
+    <p>Cada trimestre declaras el IVA que has cobrado menos el que has pagado en tus gastos. Si sale positivo, lo ingresas; si sale negativo, queda a compensar en los trimestres siguientes. Con la calculadora de arriba puedes meter el IVA soportado del trimestre y ver la diferencia, pero recuerda que solo es deducible el IVA de gastos relacionados con la actividad y con factura a tu nombre.</p>
+  </section>
+
+  <section class="section faq">
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>¿Cómo se calcula el IVA de un producto con varias unidades?</summary>
+      <p>Primero multiplica precio unitario por unidades, y después aplica el IVA al resultado. Si tienes un descuento, réstalo antes del IVA: el impuesto se calcula sobre el precio final sin impuesto, no sobre el precio de tarifa.</p>
+    </details>
+    <details>
+      <summary>¿Un autónomo puede no cobrar IVA?</summary>
+      <p>Solo si está en el régimen de franquicia (factura menos de 85.000 € en bienes o 37.500 € en servicios en el año anterior) o si la operación está exenta (sanidad, formación reglada, seguros…). En ese caso tampoco puedes deducir el IVA de tus gastos, así que a veces interesa renunciar a la exención.</p>
+    </details>
+    <details>
+      <summary>¿La retención de IRPF cambia el precio que pongo?</summary>
+      <p>No. La base y el IVA son los mismos; la retención solo hace que cobres ahora un 15 % (o 7 %) menos y que ese dinero aparezca como ya pagado en tu declaración. Si tu cliente te pide «precio con todo incluido», aclara si se refiere al IVA o también a la retención.</p>
+    </details>
+    <details>
+      <summary>¿Sirve para el IVA de otros países?</summary>
+      <p>Sí. Elige «Otro tipo» y escribe el porcentaje: 19 % en Alemania y Chile, 21 % en Argentina, 16 % en México, 20 % en Francia. Las reglas de deducción y de declaración son distintas en cada país, pero la aritmética es la misma.</p>
+    </details>
+  </section>
+
+  <p class="small" style="font-size:12.5px;color:var(--sub);max-width:75ch">
+    Cifra Lab no está vinculada a la Agencia Tributaria. Los tipos de IVA y las reglas del 303 son los vigentes en 2026 para el régimen común español; en Canarias, Ceuta y Melilla se aplican otros impuestos (IGIC, IPSI) con tipos distintos.
+  </p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Calculadoras</h4>
+        <ul>
+          <li><a href="calculadora-autonomo.html">Calculadora de autónomo (cuota + IRPF)</a></li>
+          <li><a href="calculadora-iva-margen.html">Calculadora de IVA y margen</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Otras herramientas gratis</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">Cifra Lab · todas las calculadoras</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/de-rechner/" hreflang="de">Rechenwerk (alemán)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/jp-calc/" hreflang="ja">手取り計算ラボ (japonés)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/fr-calc/" hreflang="fr">Calcul auto-entrepreneur (francés)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Este sitio</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/privacy.html">Privacidad</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/" hreflang="ko">Tools Lab (portada)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">© 2026 Cifra Lab · Cifras revisadas en diciembre de 2026.</p>
+    <p class="legal">Estimación orientativa. No es asesoramiento fiscal, laboral ni jurídico.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var f2 = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var p0 = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 0 });
+  var p1 = new Intl.NumberFormat('es-ES', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var n2 = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  var ivaDir = 'total';
+
+  function ivaRate() {
+    var sel = $('iva-type').value;
+    if (sel === 'custom') { return Math.max(0, (+$('iva-custom').value || 0) / 100); }
+    return +sel;
+  }
+
+  function iva(amount, rate, dir) {
+    amount = Math.max(0, +amount || 0);
+    if (dir === 'base') {
+      var cuota1 = amount * rate;
+      return { base: amount, cuota: cuota1, total: amount + cuota1 };
+    }
+    var base = amount / (1 + rate);
+    return { base: base, cuota: amount - base, total: amount };
+  }
+
+  function margen(o) {
+    var cost = Math.max(0, +o.cost || 0);
+    var hours = Math.max(0.01, +o.hours || 1);
+    var target = Math.min(95, Math.max(0.5, +o.target || 0)) / 100;
+    var price = cost > 0 ? cost / (1 - target) : 0;
+    var margin = price - cost;
+    var ivaAmt = price * (+o.iva || 0);
+    var ret = price * (+o.ret || 0);
+    var total = price + ivaAmt;
+    var offer = Math.max(0, +o.offer || 0);
+    var offerMargin = offer > 0 ? offer - cost : 0;
+    var offerPct = offer > 0 ? offerMargin / offer : 0;
+    return {
+      cost: cost, hours: hours, target: target, price: price, margin: margin,
+      marginPct: price > 0 ? margin / price : 0,
+      perHour: margin / hours, ratePerHour: price / hours,
+      iva: ivaAmt, ret: ret, total: total, cash: total - ret,
+      offer: offer, offerMargin: offerMargin, offerPct: offerPct,
+      offerPerHour: offerMargin / hours
+    };
+  }
+
+  function toast(id, msg) {
+    $(id).textContent = msg;
+    setTimeout(function () { $(id).textContent = ''; }, 2400);
+  }
+
+  function copyText(text, id, okMsg) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(id, okMsg); } catch (e) { toast(id, 'No se pudo copiar'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(id, okMsg); }, fallback);
+    } else { fallback(); }
+  }
+
+  var ivaState = {}, marState = {};
+
+  function renderIva() {
+    var rate = ivaRate();
+    var r = iva($('iva-amount').value, rate, ivaDir);
+    var sop = Math.max(0, +$('iva-soportado').value || 0);
+    var a303 = r.cuota - sop;
+    ivaState = { rate: rate, base: r.base, cuota: r.cuota, total: r.total, sop: sop, a303: a303, dir: ivaDir };
+
+    $('iva-r-total').textContent = f2.format(r.total);
+    $('iva-rh-label').textContent = 'Total con IVA';
+    $('iva-r-sub').textContent = f2.format(r.base) + ' de base + ' + f2.format(r.cuota) + ' de IVA';
+    $('iva-r-pill').textContent = 'IVA ' + p0.format(rate);
+
+    $('iva-k-base').textContent = f2.format(r.base);
+    $('iva-k-cuota').textContent = f2.format(r.cuota);
+    $('iva-k-total').textContent = f2.format(r.total);
+
+    $('iva-t-base').textContent = f2.format(r.base);
+    $('iva-t-cuota').textContent = f2.format(r.cuota);
+    $('iva-t-rate').textContent = p0.format(rate);
+    $('iva-t-total').textContent = f2.format(r.total);
+    $('iva-t-sop').textContent = sop > 0 ? '−' + f2.format(sop) : f2.format(0);
+    $('iva-t-303-label').textContent = a303 >= 0 ? 'A ingresar (modelo 303)' : 'A compensar (modelo 303)';
+    $('iva-t-303').textContent = f2.format(Math.abs(a303));
+
+    $('iva-note-text').innerHTML = ivaDir === 'total'
+      ? 'Si tienes el total y quieres la base, divide entre ' + n2.format(1 + rate) + '. Restar el ' + p0.format(rate) + ' al total daría ' + f2.format(r.total * (1 - rate)) + ', que es menos que la base real (' + f2.format(r.base) + ').'
+      : 'Si tienes la base, multiplica por ' + n2.format(1 + rate) + ' para obtener el total con IVA.';
+
+    $('quick-base').textContent = f2.format(iva(1210, 0.21, 'total').base);
+  }
+
+  function renderMar() {
+    var r = margen({
+      cost: $('mar-cost').value, hours: $('mar-hours').value,
+      target: $('mar-target').value, iva: $('mar-iva').value,
+      ret: $('mar-ret').value, offer: $('mar-offer').value
+    });
+    marState = r;
+
+    $('mar-r-price').textContent = f2.format(r.price);
+    $('mar-r-sub').textContent = f2.format(r.margin) + ' de margen en ' + n2.format(r.hours) + ' h · ' + f2.format(r.total) + ' con IVA';
+    $('mar-k-margin').textContent = f2.format(r.margin);
+    $('mar-k-hour').textContent = f2.format(r.perHour);
+    $('mar-k-rate').textContent = f2.format(r.ratePerHour);
+
+    $('mar-t-cost').textContent = f2.format(r.cost);
+    $('mar-t-margin').textContent = f2.format(r.margin);
+    $('mar-t-margin-sub').textContent = p1.format(r.marginPct) + ' del precio';
+    $('mar-t-price').textContent = f2.format(r.price);
+    $('mar-t-iva').textContent = f2.format(r.iva);
+    $('mar-t-rate').textContent = p0.format(+$('mar-iva').value);
+    $('mar-t-total').textContent = f2.format(r.total);
+    $('mar-t-ret').textContent = '−' + f2.format(r.ret);
+    $('mar-t-cash').textContent = f2.format(r.cash);
+
+    if (r.offer > 0) {
+      var diff = r.offer - r.price;
+      var ok = r.offerPct >= r.target;
+      $('mar-offer-box').hidden = false;
+      $('mar-offer-box').className = 'callout ' + (ok ? 'good' : 'warn');
+      $('mar-offer-text').innerHTML = 'Con <b>' + f2.format(r.offer) + '</b> sin IVA, tu margen sería <b>' +
+        p1.format(r.offerPct) + '</b> (' + f2.format(r.offerMargin) + ' €, ' + f2.format(r.offerPerHour) + ' €/hora). ' +
+        (ok ? 'Cumple tu objetivo del ' + p0.format(r.target) + '.' : 'Está ' + f2.format(Math.abs(diff)) + ' € por debajo del precio que necesitas (' + f2.format(r.price) + ').');
+    } else {
+      $('mar-offer-box').hidden = true;
+    }
+
+    var lowMargin = r.marginPct < 0.30;
+    $('mar-warn').hidden = !lowMargin;
+    $('mar-warn-text').innerHTML = lowMargin
+      ? 'Un margen del ' + p1.format(r.marginPct) + ' deja ' + f2.format(r.perHour) + ' €/hora antes de gastos fijos e IRPF. Con una sola revisión o un retraso, el trabajo puede salir a pérdida. Sube el margen o recorta el alcance.'
+      : 'De cada 100 € que cobras, ' + n2.format(r.marginPct * 100) + ' € son margen antes de gastos fijos e IRPF.';
+
+    $('quick-hour').textContent = f2.format(margen({ cost: 600, hours: 20, target: 60, iva: 0.21, ret: 0.15, offer: 0 }).perHour);
+  }
+
+  function setDir(dir) {
+    ivaDir = dir;
+    $('dir-total').classList.toggle('is-on', dir === 'total');
+    $('dir-base').classList.toggle('is-on', dir === 'base');
+    $('dir-total').setAttribute('aria-pressed', dir === 'total');
+    $('dir-base').setAttribute('aria-pressed', dir === 'base');
+    $('dir-note').textContent = dir === 'total'
+      ? 'Te damos la base y el IVA que van dentro de ese total.'
+      : 'Te damos el IVA que se añade y el total que cobrarás.';
+  }
+  $('dir-total').addEventListener('click', function () { setDir('total'); renderIva(); });
+  $('dir-base').addEventListener('click', function () { setDir('base'); renderIva(); });
+
+  $('iva-type').addEventListener('change', function () {
+    $('iva-custom-wrap').hidden = $('iva-type').value !== 'custom';
+    renderIva();
+  });
+
+  ['iva-amount', 'iva-custom', 'iva-soportado'].forEach(function (id) {
+    $(id).addEventListener('input', renderIva);
+  });
+  ['mar-cost', 'mar-hours', 'mar-target', 'mar-offer'].forEach(function (id) {
+    $(id).addEventListener('input', renderMar);
+  });
+  ['mar-iva', 'mar-ret'].forEach(function (id) {
+    $(id).addEventListener('change', renderMar);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip[data-set]'), function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-set');
+      $(id).value = b.getAttribute('data-val');
+      if (id === 'mar-target') { renderMar(); } else { renderIva(); }
+    });
+  });
+
+  $('iva-copy').addEventListener('click', function () {
+    var r = ivaState;
+    copyText('Cifra Lab — IVA\nBase: ' + f2.format(r.base) + '\nIVA: ' + f2.format(r.cuota) + ' (' + p0.format(r.rate) + ')\nTotal: ' + f2.format(r.total) + '\nA ingresar 303: ' + f2.format(r.a303), 'iva-toast', 'Copiado');
+  });
+  $('iva-share').addEventListener('click', function () {
+    var url = location.origin + location.pathname + '?importe=' + $('iva-amount').value + '&tipo=' + $('iva-type').value;
+    if (navigator.share) { navigator.share({ title: 'Calculadora de IVA', url: url }).catch(function () {}); }
+    else { copyText(url, 'iva-toast', 'Enlace copiado'); }
+  });
+  $('mar-copy').addEventListener('click', function () {
+    var r = marState;
+    copyText('Cifra Lab — Presupuesto\nCoste: ' + f2.format(r.cost) + ' | Horas: ' + n2.format(r.hours) + '\nPrecio sin IVA: ' + f2.format(r.price) + '\nMargen: ' + f2.format(r.margin) + ' (' + p1.format(r.marginPct) + ', ' + f2.format(r.perHour) + '/hora)\nIVA: ' + f2.format(r.iva) + '\nTotal: ' + f2.format(r.total) + '\nRetencion: ' + f2.format(r.ret) + '\nCobras ahora: ' + f2.format(r.cash), 'mar-toast', 'Copiado');
+  });
+  $('mar-share').addEventListener('click', function () {
+    var url = location.origin + location.pathname + '?coste=' + $('mar-cost').value + '&horas=' + $('mar-hours').value + '&margen=' + $('mar-target').value;
+    if (navigator.share) { navigator.share({ title: 'Margen de un presupuesto', url: url }).catch(function () {}); }
+    else { copyText(url, 'mar-toast', 'Enlace copiado'); }
+  });
+
+  (function readParams() {
+    var q = new URLSearchParams(location.search);
+    if (q.get('importe')) { $('iva-amount').value = q.get('importe'); }
+    if (q.get('tipo')) {
+      $('iva-type').value = q.get('tipo');
+      $('iva-custom-wrap').hidden = q.get('tipo') !== 'custom';
+    }
+    if (q.get('coste')) { $('mar-cost').value = q.get('coste'); }
+    if (q.get('horas')) { $('mar-hours').value = q.get('horas'); }
+    if (q.get('margen')) { $('mar-target').value = q.get('margen'); }
+  })();
+
+  window.__escalc2 = { iva: iva, margen: margen, ivaRate: ivaRate };
+  renderIva();
+  renderMar();
+})();
+</script>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+</body>
+</html>
