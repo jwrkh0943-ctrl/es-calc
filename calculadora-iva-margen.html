@@ -45,17 +45,41 @@
 </script>
 <script type="application/ld+json">
 {
-  "@context":"https://schema.org",
-  "@type":"FAQPage",
-  "mainEntity":[
-    {"@type":"Question","name":"¿Cómo se quita el IVA a un precio?",
-     "acceptedAnswer":{"@type":"Answer","text":"Se divide el total entre 1 más el tipo. Con el 21 %, un total de 1.210 € son 1.000 € de base: 1.210 ÷ 1,21 = 1.000. El IVA son los 210 € de diferencia. Restar el 21 % al total (1.210 × 0,79) da 955,90 €, y eso es un error: el IVA se calcula sobre la base, no sobre el total."}},
-    {"@type":"Question","name":"¿Qué margen debo poner en un presupuesto?",
-     "acceptedAnswer":{"@type":"Answer","text":"Depende de tu estructura de costes, pero para servicios profesionales un margen del 40 % al 60 % sobre el precio es lo habitual, porque de ese margen salen tus horas no facturables, la gestoría y los meses sin trabajo. Un margen del 20 % deja muy poco colchón: cualquier retraso o cambio de alcance lo convierte en pérdida."}},
-    {"@type":"Question","name":"¿El IVA cuenta en el margen?",
-     "acceptedAnswer":{"@type":"Answer","text":"No. El IVA es un impuesto que cobras por cuenta de Hacienda y no es ingreso tuyo, así que el margen se calcula siempre sobre la base sin IVA. Lo mismo con la retención de IRPF: es un adelanto de tu impuesto, no un gasto, así que no reduce el margen, solo el dinero que cobras en el momento."}},
-    {"@type":"Question","name":"¿Cuándo presenta un autónomo el modelo 303?",
-     "acceptedAnswer":{"@type":"Answer","text":"Trimestralmente: del 1 al 20 de abril, julio, octubre y enero, salvo el cuarto trimestre, que se presenta del 1 al 30 de enero. Se declara el IVA repercutido en tus facturas menos el IVA soportado en tus gastos; si la diferencia es negativa, queda a compensar en los trimestres siguientes."}}
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cómo se calcula el IVA de un producto con varias unidades?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Primero multiplica el precio unitario por las unidades y después aplica el IVA al resultado. Si hay un descuento, réstalo antes del IVA: el impuesto se calcula sobre el precio final sin impuesto, no sobre el precio de tarifa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Un autónomo puede no cobrar IVA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Solo si está en el régimen de franquicia (factura menos de 85.000 € en bienes o 37.500 € en servicios el año anterior) o si la operación está exenta (sanidad, formación reglada, seguros). En ese caso tampoco puede deducir el IVA de sus gastos, así que a veces interesa renunciar a la exención."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿La retención de IRPF cambia el precio que pongo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. La base y el IVA son los mismos; la retención solo hace que cobres ahora un 15 % (o 7 %) menos y que ese dinero aparezca como ya pagado en tu declaración. Si el cliente pide un precio con todo incluido, aclara si se refiere al IVA o también a la retención."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Sirve para el IVA de otros países?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Elige «Otro tipo» y escribe el porcentaje: 19 % en Alemania y Chile, 21 % en Argentina, 16 % en México, 20 % en Francia. Las reglas de deducción y de declaración cambian, pero la aritmética es la misma."
+      }
+    }
   ]
 }
 </script>
@@ -325,8 +349,8 @@
           <h3>Que el presupuesto y la factura salgan del mismo número</h3>
           <p>Pasar el presupuesto a factura con el IVA, la retención y la numeración correctas es donde se pierden horas (y se cuelan errores). Estas herramientas lo automatizan y te avisan cuando toca presentar el 303.</p>
           <div class="cta-actions">
-            <a class="btn btn-primary btn-sm" href="https://www.holded.com/es/" target="_blank" rel="noopener nofollow" data-affiliate="holded">Probar Holded gratis →</a>
-            <a class="btn btn-ghost btn-sm" href="https://getquipu.com/" target="_blank" rel="noopener nofollow" data-affiliate="quipu">Ver Quipu →</a>
+            <a class="btn btn-primary btn-sm" href="https://www.holded.com/es/" target="_blank" rel="noopener nofollow" data-affiliate="holded" data-aff="holded">Probar Holded gratis →</a>
+            <a class="btn btn-ghost btn-sm" href="https://getquipu.com/" target="_blank" rel="noopener nofollow" data-affiliate="quipu" data-aff="quipu">Ver Quipu →</a>
           </div>
           <p class="disclosure">Enlaces directos a la web de cada proveedor; hoy no cobramos comisión por ellos y ninguno ha revisado esta página.</p>
           <p class="cta-hub"><a href="calculadora-autonomo.html">→ Calcular mi cuota de autónomo y mi IRPF</a> · <a href="https://jwrkh0943-ctrl.github.io/">todas las calculadoras</a></p>
