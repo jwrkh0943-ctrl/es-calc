@@ -56,7 +56,7 @@ html[data-site="fr"] .brand-mark{background:linear-gradient(145deg,#1c3f94,#c112
 .nav a{color:var(--sub);font-weight:600}
 .nav a[aria-current="page"]{color:var(--brand)}
 .nav a:hover{color:var(--ink)}
-@media(max-width:720px){.nav{gap:11px;font-size:12.5px}.brand span.full{display:none}.nav a.opt{display:none}}
+@media(max-width:720px){.nav{gap:11px;font-size:12.5px;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav::-webkit-scrollbar{display:none}.brand span.full{display:none}.nav a.opt{display:none}}
 
 /* layout */
 .wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
@@ -136,6 +136,10 @@ h1 .hl{color:var(--accent)}
 .result-head .rh-value{font-size:clamp(30px,5vw,42px);font-weight:820;letter-spacing:-.035em;line-height:1.1;margin-top:4px}
 .result-head .rh-sub{font-size:13.5px;opacity:.9;margin-top:6px}
 .result-head .rh-pill{display:inline-block;margin-top:10px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.result-head.good{background:linear-gradient(150deg,#0a7d5c,#075c44)}
+.result-head.warn{background:linear-gradient(150deg,#b4400f,#8c300a)}
+.srctbl tr.is-now td{background:var(--brand-soft);font-weight:750}
+.srctbl tr.is-now td:first-child{box-shadow:inset 3px 0 0 var(--brand)}
 .result-body{padding:18px 22px 20px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 4px;padding:0;list-style:none}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -209,7 +213,7 @@ h1 .hl{color:var(--accent)}
 .nav-tiny{display:none}
 @media(max-width:720px){.nav a{white-space:nowrap}}
 @media(max-width:640px){.nav-long{display:none}.nav-tiny{display:inline}}
-@media(max-width:380px){.head-inner{padding:11px 12px;gap:10px}.nav{gap:8px;font-size:12px}}
+@media(max-width:380px){.head-inner{padding:11px 12px;gap:10px}.nav{gap:8px;font-size:12px}.brand .brand-mark{display:none}}
 
 /* header-tight-430: keep all 7 nav items on one line at 390px */
 @media(max-width:430px){.head-inner{padding:10px 12px;gap:10px}.nav{gap:9px;font-size:12px}}

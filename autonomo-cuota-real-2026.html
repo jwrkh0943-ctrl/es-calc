@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="es" data-site="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Regularización de la cuota de autónomos 2026: ¿te devuelven o te cobran?</title>
+<meta name="description" content="Calcula con tus rendimientos reales de 2026 si la Seguridad Social te devuelve dinero o te reclama la diferencia: 15 tramos, 7 % de gastos genéricos, tarifa plana y plazo de pago. Gratis y sin registro.">
+<link rel="canonical" href="https://jwrkh0943-ctrl.github.io/es-calc/autonomo-cuota-real-2026.html">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="google-adsense-account" content="ca-pub-2935953160873995">
+<meta name="theme-color" content="#0f4c81">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Cifra Lab">
+<meta property="og:title" content="Regularización de la cuota de autónomos 2026: ¿te devuelven o te cobran?">
+<meta property="og:description" content="Facturación, gastos y base cotizada → si la TGSS te devuelve, te reclama o no hace nada. Tramos 2026, tarifa plana y plazos.">
+<meta property="og:url" content="https://jwrkh0943-ctrl.github.io/es-calc/autonomo-cuota-real-2026.html">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c81'/%3E%3Ctext x='32' y='45' font-size='34' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23fff'%3E%E2%82%AC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Regularización de la cuota de autónomos 2026",
+  "url":"https://jwrkh0943-ctrl.github.io/es-calc/autonomo-cuota-real-2026.html",
+  "applicationCategory":"FinanceApplication",
+  "operatingSystem":"Cualquier navegador",
+  "browserRequirements":"Requiere JavaScript",
+  "inLanguage":"es-ES",
+  "isAccessibleForFree":true,
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+  "description":"Calcula la regularización anual de la cuota de autónomos con los rendimientos netos reales de 2026: tramo que te corresponde, base definitiva y diferencia a ingresar o a devolver.",
+  "featureList":["15 tramos y bases RETA 2026 (Orden PJC/297/2026)","Promedio mensual por días de alta (art. 46 RD 665/2024)","Gastos genéricos del 7 % o del 3 %","Tarifa plana y prórroga","Diferencia a ingresar o devolución de oficio","Plazos de pago y de devolución"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Cifra Lab","item":"https://jwrkh0943-ctrl.github.io/es-calc/"},
+    {"@type":"ListItem","position":2,"name":"Regularización de la cuota de autónomos","item":"https://jwrkh0943-ctrl.github.io/es-calc/autonomo-cuota-real-2026.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Si mi tramo real es más bajo, ¿me devuelven la diferencia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Solo si la base por la que cotizaste queda por encima de la base máxima del tramo que te corresponde. Si tu base estaba entre la mínima y la máxima de ese tramo, la base provisional pasa a definitiva y no hay devolución, aunque hayas cotizado por encima de la mínima. La Tesorería no baja tu base hasta el mínimo del tramo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto tiempo tengo para pagar si he cotizado de menos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hasta el último día del mes siguiente al de la notificación del resultado, sin interés de demora ni recargo si pagas dentro de ese plazo. Es la regla 4.ª del artículo 308.1.c de la Ley General de la Seguridad Social. Pasado ese plazo, la deuda sigue el procedimiento general de recaudación y ahí sí aparecen recargos del 10 % o del 20 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuándo devuelve la Seguridad Social la cuota de más?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "De oficio y sin intereses, antes del 30 de abril del año siguiente a aquel en que Hacienda comunica tus rendimientos a la Tesorería. No es el abril siguiente al año en que cotizaste. En la campaña del ejercicio 2024, resuelta en 2026, Hacienda comunicó los datos el 25 de noviembre de 2025 y las devoluciones se cerraron el 15 de abril de 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿La cuota de autónomos cuenta para calcular el tramo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, y por eso muchas estimaciones se quedan cortas. La cuota es un gasto deducible del IRPF, así que en tu renta ya está restada; la Seguridad Social la vuelve a sumar al rendimiento neto antes de aplicar la deducción del 7 % de gastos genéricos (3 % si eres autónomo societario). Esta calculadora hace esa suma, y puedes desactivarla para comprobar la diferencia."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Y si estoy en la tarifa plana?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Durante los 12 primeros meses la cuota reducida no se regulariza por rendimientos: puedes facturar mucho y seguir pagando 80 € más 8,56 € de MEI, 88,56 € al mes. En la prórroga de otros 12 meses sí se regulariza si tus rendimientos netos superan el salario mínimo, 17.094 € en 2026: entonces ingresas la diferencia hasta la cuota mínima de tu tramo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se guardan mis datos en esta página?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Todo el cálculo ocurre en tu navegador con JavaScript y las cifras no se envían a ningún servidor. Solo se carga una etiqueta de Google Analytics que registra la visita de forma anónima, sin tus importes ni tu base de cotización."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="site-header">
+  <div class="head-inner">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">€</span><span class="full">Cifra Lab</span></a>
+    <nav class="nav" aria-label="Menú principal">
+      <a href="index.html">Inicio</a>
+      <a href="calculadora-autonomo.html"><span class="nav-long">Autónomo</span><span class="nav-tiny">Autón.</span></a>
+      <a href="autonomo-cuota-real-2026.html" aria-current="page"><span class="nav-long">Cuota real</span><span class="nav-tiny">Cuota</span></a>
+      <a href="calculadora-iva-margen.html"><span class="nav-long">IVA y margen</span><span class="nav-tiny">IVA</span></a>
+      <a href="verifactu-checker.html"><span class="nav-long">Verifactu</span><span class="nav-tiny">Verif.</span></a>
+      <a href="aguinaldo-finiquito-mexico.html"><span class="nav-long">Aguinaldo</span><span class="nav-tiny">Aguin.</span></a>
+      <a href="prima-servicios-2026-colombia.html"><span class="nav-long">Prima 42 h</span><span class="nav-tiny">Prima</span></a>
+      <a href="boleta-honorarios-chile.html"><span class="nav-long">Boleta Chile</span><span class="nav-tiny">Boleta</span></a>
+      <a class="opt" href="https://jwrkh0943-ctrl.github.io/">Más herramientas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Cifras de 2026 · sin registro</span>
+    <h1>¿Te devuelven o te cobran? La cuota de autónomos, <span class="hl">con tus números reales</span>.</h1>
+    <p class="lede">
+      Todo 2026 has cotizado con una base provisional, la que elegiste en función de lo que preveías ganar.
+      Cuando Hacienda comunica lo que has ganado de verdad, la Tesorería compara esa base con la mínima y la máxima de tu tramo real:
+      o pagas la diferencia, o te devuelven, o no pasa nada. Mucha gente espera una devolución y recibe una factura.
+      Aquí ves cuál de las tres te toca, cuánto y por qué.
+    </p>
+    <div class="hero-meta">
+      <span>15 tramos RETA 2026 · Orden PJC/297/2026</span>
+      <span>Tipo 31,5 % con MEI del 0,90 %</span>
+      <span>Gastos genéricos 7 % · 3 % societario</span>
+      <span>SMI 2026: 17.094 €</span>
+    </div>
+  </section>
+
+  <div class="answer" aria-live="polite">
+    <div class="big"><small id="ans-label">Resultado</small><span id="ans-value">—</span></div>
+    <div class="txt" id="ans-text">
+      Con 36.000 € facturados, 6.000 € de gastos y cotizando por 950,98 €/mes, tu rendimiento computable ronda los 2.568 € al mes:
+      tramo General 7. La cuota mínima de ese tramo es 427,21 € y tú has pagado 299,56 €, así que la diferencia son 1.531,80 € a ingresar.
+    </div>
+  </div>
+
+  <section class="section" id="calc">
+    <div class="calc-wrap">
+      <form class="card calc-card" id="form" onsubmit="return false">
+        <h2>Tus números de 2026</h2>
+        <p class="calc-sub">Pon la facturación <strong>sin IVA</strong> y los gastos sin contar la cuota de autónomos: se suma sola.</p>
+
+        <div class="field">
+          <label for="ingresos">Facturación anual <span class="hint">sin IVA</span></label>
+          <div class="input-row">
+            <input id="ingresos" type="number" min="0" max="2000000" step="500" value="36000" inputmode="decimal">
+            <span class="unit">€ / año</span>
+          </div>
+          <div class="chips" aria-label="Ejemplos rápidos">
+            <button type="button" class="chip" data-set="ingresos" data-val="15000">15.000 €</button>
+            <button type="button" class="chip" data-set="ingresos" data-val="36000">36.000 €</button>
+            <button type="button" class="chip" data-set="ingresos" data-val="60000">60.000 €</button>
+            <button type="button" class="chip" data-set="ingresos" data-val="90000">90.000 €</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="gastos">Gastos deducibles <span class="hint">al año</span></label>
+          <div class="input-row">
+            <input id="gastos" type="number" min="0" max="1000000" step="100" value="6000" inputmode="decimal">
+            <span class="unit">€ / año</span>
+          </div>
+          <p class="field-note">Los que van al IRPF: gestoría, software, material, teléfono, alquiler, amortizaciones. No metas la cuota de autónomos.</p>
+        </div>
+
+        <div class="field">
+          <label for="tipo">Tipo de autónomo</label>
+          <div class="input-row">
+            <select id="tipo">
+              <option value="7" selected>Persona física — 7 % de gastos genéricos</option>
+              <option value="3">Societario — 3 % de gastos genéricos</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="situacion">Cómo has cotizado en 2026</label>
+          <div class="input-row">
+            <select id="situacion">
+              <option value="ordinaria" selected>Cuota ordinaria, por mi base</option>
+              <option value="plana">Tarifa plana: 12 primeros meses</option>
+              <option value="prorroga">Prórroga de la tarifa plana: 2.º año</option>
+            </select>
+          </div>
+          <p class="field-note" id="situ-note">La base la eliges tú dentro de tu tramo, y puedes cambiarla hasta seis veces al año.</p>
+        </div>
+
+        <div class="field">
+          <label for="base">Base media a la que has cotizado <span class="hint">€/mes</span></label>
+          <div class="input-row">
+            <input id="base" type="number" min="200" max="5101.2" step="10" value="950.98" inputmode="decimal">
+            <span class="unit">€ / mes</span>
+          </div>
+          <div class="chips" aria-label="Bases habituales">
+            <button type="button" class="chip" data-set="base" data-val="950.98">950,98 € (mín. tramo 1)</button>
+            <button type="button" class="chip" data-set="base" data-val="1143.79">1.143,79 €</button>
+            <button type="button" class="chip" data-set="base" data-val="1500">1.500 €</button>
+            <button type="button" class="chip" data-set="base" data-val="2030">2.030 €</button>
+          </div>
+        </div>
+
+        <details class="adv">
+          <summary>Ajustes finos</summary>
+          <div class="field">
+            <label for="meses">Meses de alta en 2026 <span class="hint">año completo = 12</span></label>
+            <div class="input-row">
+              <input id="meses" type="number" min="1" max="12" step="1" value="12" inputmode="numeric">
+              <span class="unit">meses</span>
+            </div>
+            <p class="field-note">Si te diste de alta en abril, pon 9: la cuota anual y los días de alta se prorratean.</p>
+          </div>
+          <label class="check">
+            <input id="sumacuota" type="checkbox" checked>
+            <span>Sumar la cuota al rendimiento<small>Criterio de la TGSS: la cuota ya está restada en tus gastos, aquí se vuelve a sumar antes del 7 %.</small></span>
+          </label>
+          <label class="check">
+            <input id="sinrenta" type="checkbox">
+            <span>No he presentado la Renta<small>Sin declaración (o sin ingresos declarados) la base definitiva se fija en 1.424,40 €, la mínima del grupo 7 del Régimen General.</small></span>
+          </label>
+        </details>
+
+        <div class="actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="copy">Copiar informe</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="share">Compartir</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="reset">Reiniciar</button>
+        </div>
+        <p class="field-note" id="toast" style="min-height:18px;color:var(--good);font-weight:600"></p>
+      </form>
+
+      <div>
+        <div class="card result-card" id="regResult">
+          <div class="result-head" id="resHead">
+            <div class="rh-label" id="r-label">Resultado de la regularización</div>
+            <div class="rh-value num" id="r-value" aria-live="polite">—</div>
+            <div class="rh-sub" id="r-sub">—</div>
+            <span class="rh-pill" id="r-pill">—</span>
+          </div>
+          <div class="result-body">
+            <ul class="kpis">
+              <li class="kpi"><dt>Rendimiento computable</dt><dd id="k-rend">—</dd></li>
+              <li class="kpi"><dt>Promedio al mes</dt><dd id="k-prom">—</dd></li>
+              <li class="kpi"><dt>Tu tramo</dt><dd id="k-tramo">—</dd></li>
+              <li class="kpi"><dt>Cuota pagada</dt><dd id="k-pagada">—</dd></li>
+              <li class="kpi"><dt id="k-tocaba-l">Cuota que tocaba</dt><dd id="k-tocaba">—</dd></li>
+              <li class="kpi"><dt>Diferencia</dt><dd id="k-diff" class="num">—</dd></li>
+            </ul>
+
+            <table class="result-tbl">
+              <thead>
+                <tr><th scope="col">Cómo sale la cuenta</th><th scope="col" class="r">Importe</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Facturación sin IVA</td><td class="r" id="t-ing">—</td></tr>
+                <tr><td>Gastos deducibles</td><td class="r" id="t-gas">—</td></tr>
+                <tr><td>Cuota de autónomos pagada<small id="t-cuota-sub">se suma otra vez: ya está restada en los gastos</small></td><td class="r" id="t-cuota">—</td></tr>
+                <tr><td>Rendimiento bruto ajustado</td><td class="r" id="t-bruto">—</td></tr>
+                <tr><td>Gastos genéricos<small id="t-gen-sub">7 % del rendimiento bruto</small></td><td class="r" id="t-gen">—</td></tr>
+                <tr class="total"><td>Rendimiento neto computable</td><td class="r" id="t-rend">—</td></tr>
+                <tr><td>Días de alta regularizables</td><td class="r" id="t-dias">—</td></tr>
+                <tr><td>Promedio mensual<small>rendimiento × 30 ÷ días de alta</small></td><td class="r" id="t-prom">—</td></tr>
+                <tr><td>Tramo que te corresponde</td><td class="r" id="t-tramo">—</td></tr>
+                <tr><td>Cuota del tramo<small>mínima — máxima, con tu base de meses</small></td><td class="r" id="t-cminmax">—</td></tr>
+                <tr><td>Cuota que has pagado al mes</td><td class="r" id="t-cmes">—</td></tr>
+                <tr><td>Base definitiva</td><td class="r" id="t-bdef">—</td></tr>
+                <tr class="total"><td id="t-diff-label">Diferencia</td><td class="r" id="t-diff">—</td></tr>
+              </tbody>
+            </table>
+
+            <div style="margin-top:14px">
+              <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--sub);font-weight:650">
+                <span id="bar-caption">Cuota pagada frente a la que te correspondía</span><span id="bar-label">—</span>
+              </div>
+              <div class="bar" id="bar"><i id="bar-fill" style="width:0%"></i></div>
+            </div>
+
+            <div class="callout" id="outcome-box">
+              <span class="ci" aria-hidden="true">📮</span>
+              <div id="outcome-text">—</div>
+            </div>
+
+            <div class="callout" id="deadline-box" style="background:var(--card-2);border-color:var(--line)">
+              <span class="ci" aria-hidden="true">🗓️</span>
+              <div id="deadline-text">—</div>
+            </div>
+          </div>
+          <div class="result-foot">
+            <span>Tablas: Orden PJC/297/2026 · art. 308 LGSS · art. 46 RD 665/2024.</span>
+            <span>Estimación, no asesoramiento.</span>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;padding:18px 20px">
+          <h3 style="font-size:16px;margin-bottom:4px">Si hubieras cotizado por otra base</h3>
+          <p style="font-size:13px;color:var(--sub);margin-bottom:4px">La misma facturación y los mismos gastos, con tres bases del tramo que te ha salido. El signo es lo que te tocaría pagar (+) o te devolverían (−).</p>
+          <div class="tbl-wrap">
+            <table class="srctbl" id="scenTable">
+              <thead><tr><th>Base mensual</th><th class="r">Cuota al mes</th><th class="r">Cuota en el año</th><th class="r">Regularización</th></tr></thead>
+              <tbody>
+                <tr><td>Mínima del tramo</td><td class="r" id="s-min-cuota">—</td><td class="r" id="s-min-year">—</td><td class="r" id="s-min-diff">—</td></tr>
+                <tr><td>La tuya</td><td class="r" id="s-you-cuota">—</td><td class="r" id="s-you-year">—</td><td class="r" id="s-you-diff">—</td></tr>
+                <tr><td>Máxima del tramo</td><td class="r" id="s-max-cuota">—</td><td class="r" id="s-max-year">—</td><td class="r" id="s-max-diff">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="cta-card" id="cta">
+          <h3>Antes de que llegue la carta, decide tu base</h3>
+          <p>La regularización no se evita, pero se puede dejar casi en cero: si en 2027 prevés lo mismo que has ganado en 2026, elige una base dentro del tramo que te ha salido aquí y ajusta en junio si la facturación se mueve.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary btn-sm" href="calculadora-autonomo.html">Calcular mi cuota y mi neto mensual →</a>
+            <a class="btn btn-ghost btn-sm" href="calculadora-iva-margen.html">Cuánto IVA debo ingresar</a>
+          </div>
+          <p class="disclosure">Herramientas gratuitas de Cifra Lab, sin registro. No somos gestoría y no tramitamos regularizaciones.</p>
+          <p class="cta-hub"><a href="index.html">→ Todas las calculadoras de Cifra Lab</a> · <a href="https://jwrkh0943-ctrl.github.io/">todas las herramientas</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section prose" id="resultados">
+    <h2>Los tres resultados posibles (y por qué casi nadie recibe lo que espera)</h2>
+    <p>La Tesorería no recalcula tu cuota al céntimo desde cero. Compara una sola cosa —tu base media de cotización— con la horquilla del tramo que marcan tus rendimientos reales. De ahí salen tres escenarios y ninguno más.</p>
+    <div class="tbl-wrap">
+      <table class="srctbl">
+        <thead><tr><th>Tu base media</th><th>Qué hace la TGSS</th><th>Qué pasa con el dinero</th></tr></thead>
+        <tbody>
+          <tr><td>Por debajo de la mínima del tramo real</td><td>La base definitiva es la mínima del tramo</td><td>Ingresas la diferencia. Hasta el último día del mes siguiente a la notificación, sin recargo ni interés.</td></tr>
+          <tr><td>Entre la mínima y la máxima</td><td>La base provisional pasa a definitiva, tal cual</td><td>Nada. Cotizaste por encima del mínimo y por debajo del máximo: es una base válida.</td></tr>
+          <tr><td>Por encima de la máxima del tramo real</td><td>La base definitiva es la máxima del tramo</td><td>Devolución de oficio, sin intereses, antes del 30 de abril del año siguiente a la comunicación de Hacienda.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>La consecuencia práctica es la que sorprende: <strong>declarar menos ingresos no te devuelve automáticamente la diferencia hasta el mínimo</strong>. Si bajas de tramo y tu base sigue cabiendo dentro del nuevo tramo, no hay devolución. Y al contrario: si subes de tramo, solo pagas si tu base se quedó corta respecto al mínimo nuevo.</p>
+    <p>Hay tres excepciones que la calculadora también contempla. Si no presentaste la Renta, o la presentaste sin ingresos declarados, la base definitiva se fija en la mínima de contingencias comunes del grupo 7 del Régimen General —1.424,40 € en 2026, 448,69 € de cuota—, no en la base mínima del RETA. Las bases de los meses que ya se usaron para cobrar una prestación, una baja médica o un nacimiento quedan definitivas y no se regularizan (art. 309 LGSS). Y las cuotas que dejaste sin pagar en período voluntario no se recalculan a la baja ni se devuelven, igual que los recargos y los intereses ya devengados.</p>
+  </section>
+
+  <section class="section prose" id="metodo">
+    <h2>Cómo se calcula, paso a paso</h2>
+    <p>Son cinco cuentas y una comparación. Este es el orden exacto que sigue la calculadora, con las reglas de 2026.</p>
+
+    <h3>1. De la facturación al rendimiento neto computable</h3>
+    <div class="formula">Rendimiento bruto = facturación sin IVA − gastos deducibles + cuota de autónomos pagada
+Rendimiento neto computable = rendimiento bruto − 7 % (o 3 % si eres societario)</div>
+    <p>La cuota se suma porque en tu declaración ya está restada como gasto: si no se sumara, el rendimiento saldría más bajo de lo que la Seguridad Social considera real. El 7 % es la deducción por gastos genéricos del artículo 308, que <em>no</em> es el 10 % de gastos de difícil justificación del IRPF: son dos deducciones distintas, con bases distintas y en declaraciones distintas.</p>
+
+    <h3>2. El promedio mensual, que no es el anual entre doce</h3>
+    <div class="formula">Promedio mensual = rendimiento neto anual × 30 ÷ días de alta regularizables</div>
+    <p>Lo fija el artículo 46 del reglamento de cotización (Real Decreto 665/2024). Con 22.320 € anuales y 365 días de alta, el promedio es 1.834,52 €, no 1.860 €: cae en el tramo 4 de la tabla general en vez del 5. Ese detalle de 25 € cambia la fila, la base mínima y la cuota. Por eso la calculadora prorratea por días y no por meses.</p>
+
+    <h3>3. Tu tramo y la horquilla de bases</h3>
+    <div class="formula">Cuota mensual = base × 31,5 %
+31,5 % = 28,30 % contingencias comunes + 1,30 % profesionales + 0,90 % cese + 0,10 % formación + 0,90 % MEI</div>
+    <p>El 31,5 % es el tipo de 2026: el único cambio respecto a 2025 es el MEI, que sube del 0,80 % al 0,90 %. Las bases mínimas de los 15 tramos no cambian y la base máxima pasa de 4.909,50 € a 5.101,20 € al mes.</p>
+
+    <h3>4. La comparación y la base definitiva</h3>
+    <div class="formula">si base media &lt; mínima del tramo → base definitiva = mínima → ingresas (mínima − tu base) × 31,5 % × meses
+si base media &gt; máxima del tramo → base definitiva = máxima → te devuelven (tu base − máxima) × 31,5 % × meses</div>
+    <p>El resultado se compara en cuotas, no en bases, y por eso la calculadora trabaja con la cuota mensual ya redondeada al céntimo: es lo que aparece en tu recibo y lo que suma la diferencia.</p>
+
+    <p class="small">Cuotas calculadas como base × 31,5 % y redondeadas al céntimo. La Tesorería redondea concepto a concepto, así que puede diferir en un céntimo por mes: en 12 meses, unos céntimos. Fuente: artículo 18 de la Orden PJC/297/2026.</p>
+  </section>
+
+  <section class="section" id="tramos">
+    <h2>Los 15 tramos de 2026</h2>
+    <p class="sub">Tabla reducida (3 tramos) y tabla general (12), con la base mínima y máxima de cada uno y la cuota que sale de multiplicarlas por el 31,5 %. La fila que te toca se marca en cuanto calculas.</p>
+    <div class="tbl-wrap">
+      <table class="srctbl" id="tramoTable">
+        <thead>
+          <tr><th>Tabla y tramo</th><th>Rendimiento neto (€/mes)</th><th class="r">Base mínima</th><th class="r">Base máxima</th><th class="r">Cuota mínima</th><th class="r">Cuota máxima</th></tr>
+        </thead>
+        <tbody>
+          <tr data-key="Reducida 1"><td>Reducida 1</td><td>hasta 670</td><td class="r">653,59 €</td><td class="r">718,94 €</td><td class="r">205,88 €</td><td class="r">226,47 €</td></tr>
+          <tr data-key="Reducida 2"><td>Reducida 2</td><td>670 – 900</td><td class="r">718,95 €</td><td class="r">900,00 €</td><td class="r">226,47 €</td><td class="r">283,50 €</td></tr>
+          <tr data-key="Reducida 3"><td>Reducida 3</td><td>900 – 1.166,70</td><td class="r">849,67 €</td><td class="r">1.166,70 €</td><td class="r">267,65 €</td><td class="r">367,51 €</td></tr>
+          <tr data-key="General 1"><td>General 1</td><td>1.166,70 – 1.300</td><td class="r">950,98 €</td><td class="r">1.300,00 €</td><td class="r">299,56 €</td><td class="r">409,50 €</td></tr>
+          <tr data-key="General 2"><td>General 2</td><td>1.300 – 1.500</td><td class="r">960,78 €</td><td class="r">1.500,00 €</td><td class="r">302,65 €</td><td class="r">472,50 €</td></tr>
+          <tr data-key="General 3"><td>General 3</td><td>1.500 – 1.700</td><td class="r">960,78 €</td><td class="r">1.700,00 €</td><td class="r">302,65 €</td><td class="r">535,50 €</td></tr>
+          <tr data-key="General 4"><td>General 4</td><td>1.700 – 1.850</td><td class="r">1.143,79 €</td><td class="r">1.850,00 €</td><td class="r">360,29 €</td><td class="r">582,75 €</td></tr>
+          <tr data-key="General 5"><td>General 5</td><td>1.850 – 2.030</td><td class="r">1.209,15 €</td><td class="r">2.030,00 €</td><td class="r">380,88 €</td><td class="r">639,45 €</td></tr>
+          <tr data-key="General 6"><td>General 6</td><td>2.030 – 2.330</td><td class="r">1.274,51 €</td><td class="r">2.330,00 €</td><td class="r">401,47 €</td><td class="r">733,95 €</td></tr>
+          <tr data-key="General 7"><td>General 7</td><td>2.330 – 2.760</td><td class="r">1.356,21 €</td><td class="r">2.760,00 €</td><td class="r">427,22 €</td><td class="r">869,40 €</td></tr>
+          <tr data-key="General 8"><td>General 8</td><td>2.760 – 3.190</td><td class="r">1.437,91 €</td><td class="r">3.190,00 €</td><td class="r">452,94 €</td><td class="r">1.004,85 €</td></tr>
+          <tr data-key="General 9"><td>General 9</td><td>3.190 – 3.620</td><td class="r">1.519,61 €</td><td class="r">3.620,00 €</td><td class="r">478,68 €</td><td class="r">1.140,30 €</td></tr>
+          <tr data-key="General 10"><td>General 10</td><td>3.620 – 4.050</td><td class="r">1.601,31 €</td><td class="r">4.050,00 €</td><td class="r">504,41 €</td><td class="r">1.275,75 €</td></tr>
+          <tr data-key="General 11"><td>General 11</td><td>4.050 – 6.000</td><td class="r">1.732,03 €</td><td class="r">5.101,20 €</td><td class="r">545,59 €</td><td class="r">1.606,88 €</td></tr>
+          <tr data-key="General 12"><td>General 12</td><td>más de 6.000</td><td class="r">1.928,10 €</td><td class="r">5.101,20 €</td><td class="r">607,35 €</td><td class="r">1.606,88 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="font-size:12.5px;color:var(--sub)">Base máxima general: 5.101,20 €/mes. La cuota mínima va de 205,88 € al mes (quien gana hasta 670 € netos) a 607,35 € (más de 6.000 € netos) y la máxima, 1.606,88 €. Fuente: Orden PJC/297/2026, art. 18.1.</p>
+  </section>
+
+  <section class="section prose" id="tarifa-plana">
+    <h2>Tarifa plana: 80 € no son 88,56 €, y el primer año no se regulariza</h2>
+    <p>La cuota reducida por inicio de actividad son <strong>80 € al mes</strong> por contingencias comunes y profesionales, con cese de actividad y formación profesional exentos. Pero el MEI se cobra aparte: en 2026 es el 0,90 % de la base mínima del tramo 1 de la tabla general, 950,98 €, es decir <strong>8,56 €</strong>. El recibo real es de <strong>88,56 €</strong> y no los 88,64 € que circulan en algunas guías. Si ves otra cifra, está calculada sobre una base de otro año.</p>
+    <p>Lo que de verdad cambia el primer año no son los 80 €: es que <strong>la cuota reducida no se regulariza por rendimientos</strong> (art. 38 ter.6 del Estatuto del trabajo autónomo). Puedes facturar el triple de lo previsto y seguir pagando 88,56 € hasta el mes doce. La contrapartida es que cotizas por 950,98 € a efectos de prestaciones, así que tu baja y tu futura pensión se calculan sobre esa base, no sobre lo que ganas.</p>
+    <p>El segundo año es distinto. La prórroga de doce meses (36 si tienes una discapacidad del 33 % o más, o eres víctima de violencia de género o de terrorismo) exige pedirla antes de que acabe el primer período y declarar que prevés rendimientos por debajo del SMI: <strong>17.094 € anuales en 2026</strong> (1.221 € en 14 pagas, Real Decreto 126/2026). Si al final del año los superas, esa parte sí se regulariza aplicando las mismas reglas del artículo 308: si lo pagado queda por debajo de la cuota mínima de tu tramo, ingresas la diferencia. La calculadora lo hace eligiendo «prórroga» en el selector.</p>
+    <p>Otros tres detalles que cuestan dinero: la reducción se pierde entera si te das de baja en el RETA, solo se pierde el mes si impagas un recibo, y también pueden pedirla los socios de sociedades de capital encuadrados en el RETA, con una diferencia importante —su base mínima no puede bajar de 1.424,40 € al salir de la tarifa plana, 448,69 € de cuota—.</p>
+  </section>
+
+  <section class="section prose" id="calendario">
+    <h2>Cuándo llega, cuánto tienes y qué puedes hacer</h2>
+    <p>Los rendimientos de 2026 se declaran en la Renta de 2027. Hacienda los comunica después a la Tesorería, y la regularización se resuelve con el calendario del año siguiente. La campaña que se cerró en 2026, la del ejercicio 2024, sirve de referencia: los datos llegaron el 25 de noviembre de 2025, las notificaciones con la opción de mantener una base superior salieron entre el 7 y el 15 de enero de 2026, el plazo general para esa opción terminó el 28 de febrero y las devoluciones se cerraron el 15 de abril de 2026.</p>
+    <ul>
+      <li><strong>Si te toca pagar:</strong> hasta el último día del mes siguiente al de la notificación, sin recargo ni interés. Pasado ese plazo, la deuda entra en el procedimiento general y aparecen recargos del 10 % o del 20 %.</li>
+      <li><strong>Si te toca cobrar:</strong> la devolución es de oficio, sin intereses, antes del 30 de abril del año siguiente a aquel en que Hacienda comunicó tus rendimientos. No hay que solicitarla, pero sí tener una cuenta bancaria en vigor y las notificaciones de DEHú activas: Importass da diez días naturales para leerlas.</li>
+      <li><strong>Si quieres conservar una base alta</strong> —porque te interesa para una prestación o para la pensión— puedes renunciar a la devolución hasta el último día del mes siguiente a la notificación, con el límite de la base que tenías a 31 de diciembre de 2022.</li>
+      <li><strong>Si vas a seguir igual en 2027:</strong> cambia la base en enero o febrero para que tenga efectos el 1 de marzo. Se puede cambiar hasta seis veces al año y así la diferencia de la próxima regularización se queda cerca de cero.</li>
+    </ul>
+    <p>Las fechas de cada campaña no se copian solas al ejercicio siguiente. Cuando llegue la notificación, lo que manda es el vencimiento que figure en ella, no la fecha de un correo de aviso.</p>
+  </section>
+
+  <section class="section prose" id="errores">
+    <h2>Siete errores que salen caros en la regularización</h2>
+    <ol>
+      <li><strong>Cotizar por la mínima «por si acaso».</strong> Con 36.000 € facturados y 6.000 € de gastos, cotizar por 950,98 € deja 1.531,80 € a ingresar de golpe. La letra pequeña del tramo 1 no es una tarifa: es una previsión que se ajusta después.</li>
+      <li><strong>Creer que bajar de tramo devuelve dinero.</strong> Solo devuelven si tu base supera la máxima del tramo real. Si estaba dentro, se queda como está.</li>
+      <li><strong>No presentar la Renta.</strong> La base definitiva pasa a 1.424,40 € al mes —448,69 € de cuota— aunque hayas ganado mucho menos.</li>
+      <li><strong>Olvidar que la cuota se suma al rendimiento.</strong> Si haces la cuenta restando la cuota, te sale un tramo más bajo del que aplica la Tesorería. Aquí puedes comparar las dos versiones con la casilla de ajustes finos.</li>
+      <li><strong>Dividir el año entre doce.</strong> El promedio se calcula por días de alta (×30), y eso puede moverte una fila en la tabla.</li>
+      <li><strong>No cambiar la base cuando la facturación se dispara.</strong> Seis cambios al año, con ventanas: enero-febrero para el 1 de marzo, marzo-abril para el 1 de mayo, y así hasta noviembre-diciembre, que tiene efectos el 1 de enero siguiente.</li>
+      <li><strong>Suponer que el MEI está dentro de los 80 €.</strong> No lo está: el recibo de la tarifa plana es 88,56 €, y en la cuota ordinaria el 0,90 % del MEI ya va dentro del 31,5 %.</li>
+    </ol>
+  </section>
+
+  <section class="section faq" id="faq">
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>Si mi tramo real es más bajo, ¿me devuelven la diferencia?</summary>
+      <p>Solo si la base por la que cotizaste queda por encima de la base máxima del tramo que te corresponde. Si estaba entre la mínima y la máxima de ese tramo, la base provisional pasa a definitiva y no hay devolución, aunque hayas cotizado por encima de la mínima. La Tesorería no baja tu base hasta el mínimo del tramo.</p>
+    </details>
+    <details>
+      <summary>¿Cuánto tiempo tengo para pagar si he cotizado de menos?</summary>
+      <p>Hasta el último día del mes siguiente al de la notificación, sin interés de demora ni recargo si pagas dentro de ese plazo. Es la regla 4.ª del artículo 308.1.c de la Ley General de la Seguridad Social. Fuera de plazo, la deuda sigue el procedimiento general de recaudación y ahí aparecen recargos del 10 % o del 20 %.</p>
+    </details>
+    <details>
+      <summary>¿Cuándo devuelve la Seguridad Social la cuota de más?</summary>
+      <p>De oficio y sin intereses, antes del 30 de abril del año siguiente a aquel en que Hacienda comunica tus rendimientos a la Tesorería. No es el abril siguiente al año en que cotizaste. En la campaña del ejercicio 2024, resuelta en 2026, los datos llegaron el 25 de noviembre de 2025 y las devoluciones se cerraron el 15 de abril de 2026.</p>
+    </details>
+    <details>
+      <summary>¿La cuota de autónomos cuenta para calcular el tramo?</summary>
+      <p>Sí. La cuota es un gasto deducible del IRPF, así que en tu renta ya está restada; la Seguridad Social la vuelve a sumar al rendimiento neto antes de aplicar el 7 % de gastos genéricos (3 % si eres societario). Esta calculadora hace esa suma por defecto y puedes desactivarla en los ajustes finos para ver cuánto cambia.</p>
+    </details>
+    <details>
+      <summary>¿Y si estoy en la tarifa plana?</summary>
+      <p>Durante los 12 primeros meses la cuota reducida no se regulariza por rendimientos: puedes facturar mucho y seguir pagando 88,56 € al mes. En la prórroga de otros 12 meses sí se regulariza si tus rendimientos netos superan el SMI de 2026, 17.094 €: entonces ingresas la diferencia hasta la cuota mínima de tu tramo.</p>
+    </details>
+    <details>
+      <summary>¿Puedo cambiar la base durante el año?</summary>
+      <p>Hasta seis veces al año, dentro del mínimo y el máximo que te correspondan, declarando el promedio de rendimientos que prevés. La solicitud de enero y febrero tiene efectos el 1 de marzo; la de noviembre y diciembre, el 1 de enero siguiente. Cambiar la base reduce la diferencia futura, pero no la evita: la base del año sigue siendo provisional.</p>
+    </details>
+    <details>
+      <summary>¿Se guardan mis datos en esta página?</summary>
+      <p>No. Todo el cálculo ocurre en tu navegador con JavaScript y las cifras no se envían a ningún servidor. Solo se carga una etiqueta de Google Analytics que registra la visita de forma anónima, sin tus importes ni tu base de cotización.</p>
+    </details>
+  </section>
+
+  <p class="small" style="font-size:12.5px;color:var(--sub);max-width:75ch">
+    Cifra Lab no está vinculada a la Tesorería General de la Seguridad Social, a la Agencia Tributaria ni a ningún colegio profesional.
+    Las tablas y tipos son los publicados para 2026 (Orden PJC/297/2026, art. 308 LGSS, art. 46 del RD 665/2024, Real Decreto 126/2026) y pueden cambiar.
+    Tu expediente puede incluir diferencias de cotización que esta estimación no recoge: confirma el importe con tu gestoría antes de pagar o de renunciar a una devolución.
+  </p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Calculadoras</h4>
+        <ul>
+          <li><a href="autonomo-cuota-real-2026.html">Regularización de la cuota de autónomos</a></li>
+          <li><a href="calculadora-autonomo.html">Calculadora de autónomo (cuota + IRPF)</a></li>
+          <li><a href="calculadora-iva-margen.html">Calculadora de IVA y margen</a></li>
+          <li><a href="aguinaldo-finiquito-mexico.html">Aguinaldo y finiquito (México)</a></li>
+          <li><a href="prima-servicios-2026-colombia.html">Prima de servicios y 42 h (Colombia)</a></li>
+          <li><a href="boleta-honorarios-chile.html">Boleta de honorarios (Chile)</a></li>
+          <li><a href="verifactu-checker.html">Verificador Verifactu</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Otras herramientas gratis</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/">Cifra Lab · todas las calculadoras</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/de-rechner/" hreflang="de">Rechenwerk (alemán)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/jp-calc/" hreflang="ja">手取り計算ラボ (japonés)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/fr-calc/" hreflang="fr">Calcul auto-entrepreneur (francés)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/b2b-calc/">B2B Calc Lab (inglés)</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Este sitio</h4>
+        <ul>
+          <li><a href="https://jwrkh0943-ctrl.github.io/privacy.html">Privacidad</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/" hreflang="ko">Tools Lab (portada)</a></li>
+          <li><a href="https://jwrkh0943-ctrl.github.io/eu-trade-calc/" hreflang="en">Trade Lab — CBAM y EUDR (inglés)</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="foot-note">© 2026 Cifra Lab · Cifras revisadas en diciembre de 2026. Sin cuentas, sin servidor: las páginas son archivos estáticos y tus datos no salen del navegador.</p>
+    <p class="legal">Los importes son estimaciones orientativas y no constituyen asesoramiento fiscal, laboral ni jurídico.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var f2 = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' });
+  var f0 = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
+  var n2 = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' });
+  var p0 = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 0 });
+
+  var TIPO = 0.315;          // contingencias + cese + FP + MEI 0,90 % (2026)
+  var MEI = 0.009;
+  var BASE_MEI = 950.98;     // base mínima del tramo 1 de la tabla general
+  var REDUCIDA = 88.56;      // 80 € de cuota reducida + 8,56 € de MEI
+  var SMI = 17094;           // 1.221 € × 14 pagas (RD 126/2026)
+  var GRUPO7 = 1424.40;      // base mínima de contingencias comunes, grupo 7 RG
+
+  var TRAMOS = [
+    { key: 'Reducida 1', label: 'tramo 1 de la tabla reducida', upTo: 670, baseMin: 653.59, baseMax: 718.94 },
+    { key: 'Reducida 2', label: 'tramo 2 de la tabla reducida', upTo: 900, baseMin: 718.95, baseMax: 900 },
+    { key: 'Reducida 3', label: 'tramo 3 de la tabla reducida', upTo: 1166.70, excl: true, baseMin: 849.67, baseMax: 1166.70 },
+    { key: 'General 1', label: 'tramo 1 de la tabla general', upTo: 1300, baseMin: 950.98, baseMax: 1300 },
+    { key: 'General 2', label: 'tramo 2 de la tabla general', upTo: 1500, baseMin: 960.78, baseMax: 1500 },
+    { key: 'General 3', label: 'tramo 3 de la tabla general', upTo: 1700, baseMin: 960.78, baseMax: 1700 },
+    { key: 'General 4', label: 'tramo 4 de la tabla general', upTo: 1850, baseMin: 1143.79, baseMax: 1850 },
+    { key: 'General 5', label: 'tramo 5 de la tabla general', upTo: 2030, baseMin: 1209.15, baseMax: 2030 },
+    { key: 'General 6', label: 'tramo 6 de la tabla general', upTo: 2330, baseMin: 1274.51, baseMax: 2330 },
+    { key: 'General 7', label: 'tramo 7 de la tabla general', upTo: 2760, baseMin: 1356.21, baseMax: 2760 },
+    { key: 'General 8', label: 'tramo 8 de la tabla general', upTo: 3190, baseMin: 1437.91, baseMax: 3190 },
+    { key: 'General 9', label: 'tramo 9 de la tabla general', upTo: 3620, baseMin: 1519.61, baseMax: 3620 },
+    { key: 'General 10', label: 'tramo 10 de la tabla general', upTo: 4050, baseMin: 1601.31, baseMax: 4050 },
+    { key: 'General 11', label: 'tramo 11 de la tabla general', upTo: 6000, baseMin: 1732.03, baseMax: 5101.20 },
+    { key: 'General 12', label: 'tramo 12 de la tabla general', upTo: Infinity, baseMin: 1928.10, baseMax: 5101.20 }
+  ];
+
+  function r2(x) { return Math.round((x + 1e-9) * 100) / 100; }
+  function cuotaDe(base) { return r2(base * TIPO); }
+
+  function tramoFor(m) {
+    for (var i = 0; i < TRAMOS.length; i++) {
+      var t = TRAMOS[i];
+      if (t.excl ? (m < t.upTo) : (m <= t.upTo)) { return t; }
+    }
+    return TRAMOS[TRAMOS.length - 1];
+  }
+
+  function calc(o) {
+    var ingresos = Math.max(0, +o.ingresos || 0);
+    var gastos = Math.max(0, +o.gastos || 0);
+    var pct = (+o.tipo === 3) ? 0.03 : 0.07;
+    var meses = Math.min(12, Math.max(1, Math.round(+o.meses || 12)));
+    var dias = Math.max(1, Math.round(meses * 365 / 12));
+    var situacion = o.situacion || 'ordinaria';
+    var baseMedia = Math.max(0, +o.base || 0);
+    var reducida = (situacion === 'plana' || situacion === 'prorroga');
+
+    var cuotaMes = reducida ? REDUCIDA : cuotaDe(baseMedia);
+    var cuotaAnualPagada = r2(cuotaMes * meses);
+
+    var bruto = ingresos - gastos;
+    var conCuota = (o.sumarCuota === false) ? bruto : bruto + cuotaAnualPagada;
+    if (conCuota < 0) { conCuota = 0; }
+    var gen = r2(conCuota * pct);
+    var rend = r2(conCuota - gen);
+    var promedio = r2(rend * 30 / dias);
+
+    var sinRenta = !!o.sinRenta;
+    var tramo = tramoFor(promedio);
+    var baseMinT = sinRenta ? GRUPO7 : tramo.baseMin;
+    var baseMaxT = sinRenta ? GRUPO7 : tramo.baseMax;
+    var cMin = cuotaDe(baseMinT);
+    var cMax = cuotaDe(baseMaxT);
+
+    var outcome, diff = 0, baseDef = baseMedia, cuotaTocaba;
+
+    if (situacion === 'plana') {
+      outcome = 'plana';
+      cuotaTocaba = cMin;
+      baseDef = baseMedia;
+    } else if (situacion === 'prorroga' && rend <= SMI) {
+      outcome = 'prorroga-ok';
+      cuotaTocaba = REDUCIDA;
+      baseDef = baseMedia;
+    } else if (sinRenta) {
+      baseDef = GRUPO7;
+      cuotaTocaba = cuotaDe(GRUPO7);
+      if (cuotaMes < cuotaTocaba - 0.004) { outcome = 'pagar'; diff = r2((cuotaTocaba - cuotaMes) * meses); }
+      else if (cuotaMes > cuotaTocaba + 0.004) { outcome = 'devolver'; diff = r2((cuotaMes - cuotaTocaba) * meses); }
+      else { outcome = 'nada'; }
+    } else if (cuotaMes < cMin - 0.004) {
+      outcome = 'pagar';
+      baseDef = baseMinT;
+      cuotaTocaba = cMin;
+      diff = r2((cMin - cuotaMes) * meses);
+    } else if (cuotaMes > cMax + 0.004) {
+      outcome = 'devolver';
+      baseDef = baseMaxT;
+      cuotaTocaba = cMax;
+      diff = r2((cuotaMes - cMax) * meses);
+    } else {
+      outcome = 'nada';
+      baseDef = baseMedia;
+      cuotaTocaba = cuotaMes;
+    }
+
+    var cuotaAnualTocaba = r2(cuotaTocaba * meses);
+    var ahorroReducida = reducida ? r2((cMin - REDUCIDA) * meses) : 0;
+
+    return {
+      ingresos: ingresos, gastos: gastos, pct: pct, meses: meses, dias: dias,
+      situacion: situacion, reducida: reducida, sinRenta: sinRenta,
+      baseMedia: baseMedia, cuotaMes: cuotaMes, cuotaAnualPagada: cuotaAnualPagada,
+      bruto: bruto, conCuota: conCuota, gen: gen, rend: rend, promedio: promedio,
+      tramo: tramo, tramoKey: sinRenta ? 'Grupo 7 RG' : tramo.key,
+      baseMinT: baseMinT, baseMaxT: baseMaxT, cMin: cMin, cMax: cMax,
+      outcome: outcome, diff: diff, baseDef: baseDef,
+      cuotaTocaba: cuotaTocaba, cuotaAnualTocaba: cuotaAnualTocaba,
+      ahorroReducida: ahorroReducida,
+      ratio: cuotaAnualTocaba > 0 ? cuotaAnualPagada / cuotaAnualTocaba : 1,
+      sMinCuota: cMin, sMinYear: r2(cMin * meses), sMinDiff: r2((cMin - cuotaMes) * meses),
+      sMaxCuota: cMax, sMaxYear: r2(cMax * meses), sMaxDiff: r2((cMax - cuotaMes) * meses),
+      sYouYear: cuotaAnualPagada, sYouDiff: 0
+    };
+  }
+
+  var state = {};
+
+  function sign(x) { return x > 0 ? '+' : (x < 0 ? '−' : ''); }
+  function money(x) { return sign(x) + f2.format(Math.abs(x)); }
+
+  function render() {
+    var r = calc({
+      ingresos: $('ingresos').value, gastos: $('gastos').value, tipo: $('tipo').value,
+      situacion: $('situacion').value, base: $('base').value, meses: $('meses').value,
+      sumarCuota: $('sumacuota').checked, sinRenta: $('sinrenta').checked
+    });
+    state = r;
+
+    var reducidaUI = r.reducida;
+    $('base').disabled = reducidaUI;
+    $('situ-note').textContent = reducidaUI
+      ? 'Con tarifa plana la base no se elige: pagas 80 € de cuota reducida más 8,56 € de MEI, 88,56 € al mes, y cotizas por 950,98 € a efectos de prestaciones.'
+      : 'La base la eliges tú dentro de tu tramo, y puedes cambiarla hasta seis veces al año.';
+
+    /* cabecera del resultado */
+    var head = $('resHead');
+    head.className = 'result-head' + (r.outcome === 'devolver' ? ' good' : (r.outcome === 'pagar' ? ' warn' : ''));
+    var label = 'Resultado de la regularización', value = f2.format(0), pill = '', sub = '';
+
+    if (r.outcome === 'pagar') {
+      label = 'Tienes que ingresar';
+      value = f2.format(r.diff);
+      pill = 'Base definitiva: ' + n2.format(r.baseDef) + ' €/mes';
+      sub = 'Tu cuota de ' + f2.format(r.cuotaMes) + ' se queda por debajo de la mínima de tu tramo (' + f2.format(r.cMin) + ')';
+    } else if (r.outcome === 'devolver') {
+      label = 'Te devuelven de oficio';
+      value = f2.format(r.diff);
+      pill = 'Base definitiva: ' + n2.format(r.baseDef) + ' €/mes';
+      sub = 'Tu base de ' + n2.format(r.baseMedia) + ' € supera la máxima del tramo (' + n2.format(r.baseDef) + ' €)';
+    } else if (r.outcome === 'nada') {
+      label = 'Sin diferencias';
+      value = '0,00 €';
+      pill = 'Base definitiva: ' + n2.format(r.baseDef) + ' €/mes';
+      sub = 'Tu base estaba dentro del tramo: la provisional pasa a definitiva';
+    } else if (r.outcome === 'plana') {
+      label = 'No hay regularización';
+      value = '88,56 €/mes';
+      pill = 'Primeros 12 meses de tarifa plana';
+      sub = 'La cuota reducida del primer período no se regulariza por rendimientos (art. 38 ter.6)';
+    } else {
+      label = 'Mantienes la cuota reducida';
+      value = '88,56 €/mes';
+      pill = 'Rendimientos por debajo del SMI';
+      sub = 'Con ' + f0.format(r.rend) + ' netos no superas los 17.094 € del SMI de 2026: no se regulariza';
+    }
+    $('r-label').textContent = label;
+    $('r-value').textContent = value;
+    $('r-sub').textContent = sub;
+    $('r-pill').textContent = pill;
+
+    /* KPIs */
+    $('k-rend').textContent = f0.format(r.rend);
+    $('k-prom').textContent = f2.format(r.promedio);
+    $('k-tramo').textContent = r.tramoKey;
+    $('k-pagada').textContent = f2.format(r.cuotaAnualPagada);
+    $('k-tocaba').textContent = f2.format(r.cuotaAnualTocaba);
+    var kd = $('k-diff');
+    kd.textContent = (r.outcome === 'pagar' ? money(r.diff) : (r.outcome === 'devolver' ? money(-r.diff) : '0,00 €'));
+    kd.className = 'num ' + (r.outcome === 'pagar' ? 'neg' : (r.outcome === 'devolver' ? 'pos' : ''));
+
+    /* tabla */
+    $('t-ing').textContent = f2.format(r.ingresos);
+    $('t-gas').textContent = '−' + f2.format(r.gastos);
+    $('t-cuota').textContent = '+' + f2.format(r.cuotaAnualPagada);
+    $('t-cuota-sub').textContent = $('sumacuota').checked
+      ? f2.format(r.cuotaMes) + ' × ' + r.meses + ' meses · ya está restada en los gastos'
+      : 'no se suma (cálculo sin el criterio de la TGSS)';
+    $('t-bruto').textContent = f2.format(r.conCuota);
+    $('t-gen').textContent = '−' + f2.format(r.gen);
+    $('t-gen-sub').textContent = p0.format(r.pct) + ' de ' + f2.format(r.conCuota);
+    $('t-rend').textContent = f2.format(r.rend);
+    $('t-dias').textContent = r.dias + ' días' + (r.meses < 12 ? ' (' + r.meses + ' meses)' : '');
+    $('t-prom').textContent = f2.format(r.promedio);
+    $('t-tramo').textContent = r.sinRenta ? 'Grupo 7 del Régimen General (sin Renta)' : r.tramo.key;
+    $('t-cminmax').textContent = f2.format(r.cMin) + ' — ' + f2.format(r.cMax);
+    $('t-cmes').textContent = f2.format(r.cuotaMes);
+    $('t-bdef').textContent = n2.format(r.baseDef) + ' €';
+    $('t-diff').textContent = r.outcome === 'pagar' ? money(r.diff) : (r.outcome === 'devolver' ? money(-r.diff) : '0,00 €');
+    $('t-diff-label').textContent = r.outcome === 'pagar' ? 'A ingresar' : (r.outcome === 'devolver' ? 'A devolver' : 'Diferencia');
+
+    /* barra */
+    var ratio = Math.max(0, r.ratio);
+    $('bar-fill').style.width = Math.min(100, ratio * 100) + '%';
+    var reducidaSinAjuste = (r.outcome === 'plana' || r.outcome === 'prorroga-ok');
+    $('k-tocaba-l').textContent = reducidaSinAjuste ? 'Cuota de tu tramo' : 'Cuota que tocaba';
+    $('bar-caption').textContent = reducidaSinAjuste ? 'Cuota reducida frente a la de tu tramo' : 'Cuota pagada frente a la que te correspondía';
+    $('bar-label').textContent = p0.format(r.ratio) + (reducidaSinAjuste ? ' del tramo' : ' de la cuota que te tocaba') + (ratio > 1.02 ? ' (has pagado de más)' : '');
+    $('bar').className = 'bar' + (r.outcome === 'pagar' ? ' warn' : '');
+
+    /* escenarios */
+    $('s-min-cuota').textContent = f2.format(r.sMinCuota);
+    $('s-min-year').textContent = f2.format(r.sMinYear);
+    $('s-min-diff').textContent = r.sMinDiff > 0 ? money(r.sMinDiff) : (r.sMinDiff < 0 ? money(r.sMinDiff) : '—');
+    $('s-you-cuota').textContent = f2.format(r.cuotaMes);
+    $('s-you-year').textContent = f2.format(r.sYouYear);
+    $('s-you-diff').textContent = '—';
+    $('s-max-cuota').textContent = f2.format(r.sMaxCuota);
+    $('s-max-year').textContent = f2.format(r.sMaxYear);
+    $('s-max-diff').textContent = r.sMaxDiff < 0 ? money(r.sMaxDiff) : '—';
+
+    /* explicación */
+    var box = $('outcome-box'), txt = $('outcome-text');
+    box.className = 'callout' + (r.outcome === 'pagar' ? ' warn' : (r.outcome === 'devolver' ? ' good' : ''));
+    if (r.outcome === 'pagar') {
+      txt.innerHTML = 'Tu base media fue <b>' + n2.format(r.baseMedia) + ' €</b> y la mínima de tu tramo es <b>' + n2.format(r.baseDef) +
+        ' €</b>. La Seguridad Social fija como definitiva esa mínima y te reclama la diferencia mes a mes: ' +
+        f2.format(r.cMin - r.cuotaMes) + ' × ' + r.meses + ' = <b>' + f2.format(r.diff) + '</b>. ' +
+        'Con ' + f0.format(r.rend) + ' netos al año tu cuota sostenible es de ' + f2.format(r.cMin) + '/mes.';
+    } else if (r.outcome === 'devolver') {
+      txt.innerHTML = 'Cotizaste por <b>' + n2.format(r.baseMedia) + ' €</b>, por encima de la base máxima de tu tramo, ' + n2.format(r.baseDef) +
+        ' €. La Tesorería te devuelve el exceso <b>sin que tengas que pedirlo</b>: ' + f2.format(r.cuotaMes - r.cMax) + ' × ' + r.meses +
+        ' = ' + f2.format(r.diff) + '. Si prefieres mantener la base alta para tu pensión o una prestación, puedes renunciar a la devolución hasta el último día del mes siguiente a la notificación.';
+    } else if (r.outcome === 'nada') {
+      txt.innerHTML = 'Tu base media, <b>' + n2.format(r.baseMedia) + ' €</b>, está entre la mínima (' + n2.format(r.baseMinT) +
+        ' €) y la máxima (' + n2.format(r.baseMaxT) + ' €) del tramo que marcan tus ' + f0.format(r.rend) + ' de rendimiento. ' +
+        'No hay nada que ajustar: la base provisional pasa a definitiva aunque no sea el mínimo del tramo.';
+    } else if (r.outcome === 'plana') {
+      txt.innerHTML = 'Estás en los 12 meses de cuota reducida y ese período <b>no se regulariza por rendimientos</b>. ' +
+        'Con ' + f0.format(r.rend) + ' € netos tu tramo real es ' + r.tramo.label + ', donde la cuota mínima es ' + f2.format(r.cMin) +
+        '/mes. Si la tarifa plana se acaba en 2027, desde el mes siguiente pasarás a pagar esa cifra (o la base que elijas): ' +
+        'el salto es de ' + f2.format(r.cMin - REDUCIDA) + ' al mes.';
+    } else {
+      txt.innerHTML = 'Estás en la prórroga y tus rendimientos (' + f0.format(r.rend) + ') <b>no superan el SMI de 2026</b> (' +
+        f0.format(SMI) + '), así que mantienes los 88,56 € al mes y no hay regularización. Si los hubieras superado, la cuota reducida de ' +
+        'esos meses se regularizaría hasta la mínima de tu tramo (' + f2.format(r.cMin) + '/mes): ' + f2.format((r.cMin - REDUCIDA) * r.meses) + ' de diferencia.';
+    }
+
+    var dl = $('deadline-text');
+    if (r.outcome === 'pagar') {
+      dl.innerHTML = '<b>Plazo:</b> hasta el último día del mes siguiente al de la notificación, sin interés de demora ni recargo. ' +
+        'Si lo dejas pasar, la deuda sigue el procedimiento general y el recargo puede ser del 10 % o del 20 %. ' +
+        'Puedes fraccionar el pago en la propia sede de la Seguridad Social.';
+    } else if (r.outcome === 'devolver') {
+      dl.innerHTML = '<b>Plazo:</b> la devolución es de oficio, sin intereses, antes del 30 de abril del año siguiente a aquel en que Hacienda comunica los rendimientos. ' +
+        'Si quieres conservar la base alta, pide la renuncia a la devolución hasta el último día del mes siguiente a la notificación.';
+    } else {
+      dl.innerHTML = '<b>Sin trámite.</b> Tu expediente se cierra sin ingreso ni devolución. Las bases de los meses que ya se usaron para una prestación, ' +
+        'una baja médica o un nacimiento no se regularizan (art. 309 LGSS).';
+    }
+
+    /* destacar el tramo en la tabla grande */
+    var rows = document.querySelectorAll('#tramoTable tbody tr');
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].className = (!r.sinRenta && rows[i].getAttribute('data-key') === r.tramo.key) ? 'is-now' : '';
+    }
+
+    /* respuesta rápida */
+    $('ans-value').textContent = r.outcome === 'pagar' ? f2.format(r.diff) : (r.outcome === 'devolver' ? f2.format(r.diff) : (r.outcome === 'nada' ? '0,00 €' : '88,56 €'));
+    $('ans-label').textContent = r.outcome === 'pagar' ? 'Te reclaman' : (r.outcome === 'devolver' ? 'Te devuelven' : (r.outcome === 'nada' ? 'Sin diferencias' : 'Cuota reducida'));
+    $('ans-text').innerHTML = 'Con ' + f0.format(r.ingresos) + ' facturados y ' + f0.format(r.gastos) + ' de gastos, tu rendimiento computable es <b>' +
+      f0.format(r.rend) + ' al año</b> (' + f2.format(r.promedio) + '/mes, ' + r.tramo.label + '). La cuota mínima de ese tramo es ' +
+      f2.format(r.cMin) + ' y tú has pagado ' + f2.format(r.cuotaMes) + ': ' +
+      (r.outcome === 'pagar' ? 'te reclaman <b>' + f2.format(r.diff) + '</b>.' :
+        r.outcome === 'devolver' ? 'te devuelven <b>' + f2.format(r.diff) + '</b>.' :
+        r.outcome === 'nada' ? 'no hay diferencia.' :
+        'no hay regularización en este período.');
+  }
+
+  function toast(msg) {
+    $('toast').textContent = msg;
+    setTimeout(function () { $('toast').textContent = ''; }, 2600);
+  }
+
+  function report() {
+    var r = state;
+    var res = r.outcome === 'pagar' ? 'A ingresar ' + f2.format(r.diff) : (r.outcome === 'devolver' ? 'A devolver ' + f2.format(r.diff) : 'Sin diferencias');
+    return [
+      'Cifra Lab — Regularización de la cuota de autónomos 2026',
+      'Facturación: ' + f2.format(r.ingresos) + ' | Gastos: ' + f2.format(r.gastos) + ' | ' + (r.reducida ? 'Tarifa plana' : 'Base media ' + n2.format(r.baseMedia) + ' €'),
+      'Rendimiento neto computable: ' + f2.format(r.rend) + ' (' + r.pct * 100 + ' % de gastos genéricos)',
+      'Promedio mensual: ' + f2.format(r.promedio) + ' → ' + r.tramoKey,
+      'Cuota pagada: ' + f2.format(r.cuotaMes) + '/mes (' + f2.format(r.cuotaAnualPagada) + ' al año) | Cuota del tramo: ' + f2.format(r.cMin) + ' – ' + f2.format(r.cMax),
+      'Base definitiva: ' + n2.format(r.baseDef) + ' €/mes',
+      'Resultado: ' + res
+    ].join('\n');
+  }
+
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, function () { fallback(); });
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'absolute'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast(okMsg); } catch (e) { toast('No se pudo copiar'); }
+      document.body.removeChild(ta);
+    }
+  }
+
+  function shareUrl() {
+    var q = new URLSearchParams();
+    q.set('i', $('ingresos').value);
+    q.set('g', $('gastos').value);
+    if ($('tipo').value !== '7') { q.set('t', $('tipo').value); }
+    if ($('situacion').value !== 'ordinaria') { q.set('s', $('situacion').value); }
+    if (+$('base').value !== 950.98) { q.set('b', $('base').value); }
+    if (+$('meses').value !== 12) { q.set('m', $('meses').value); }
+    if (!$('sumacuota').checked) { q.set('sc', '0'); }
+    if ($('sinrenta').checked) { q.set('sr', '1'); }
+    return location.origin + location.pathname + '?' + q.toString();
+  }
+
+  function params() {
+    var q = new URLSearchParams(location.search);
+    if (q.get('i')) { $('ingresos').value = q.get('i'); }
+    if (q.get('g')) { $('gastos').value = q.get('g'); }
+    if (q.get('t') === '3') { $('tipo').value = '3'; }
+    if (q.get('s')) { $('situacion').value = q.get('s'); }
+    if (q.get('b')) { $('base').value = q.get('b'); }
+    if (q.get('m')) { $('meses').value = q.get('m'); }
+    if (q.get('sc') === '0') { $('sumacuota').checked = false; }
+    if (q.get('sr') === '1') { $('sinrenta').checked = true; }
+  }
+
+  ['ingresos', 'gastos', 'tipo', 'situacion', 'base', 'meses', 'sumacuota', 'sinrenta'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (b) {
+    b.addEventListener('click', function () {
+      $(b.getAttribute('data-set')).value = b.getAttribute('data-val');
+      render();
+    });
+  });
+
+  $('copy').addEventListener('click', function () { copyText(report(), 'Informe copiado'); });
+  $('share').addEventListener('click', function () {
+    var url = shareUrl();
+    if (navigator.share) {
+      navigator.share({ title: 'Regularización de la cuota de autónomos 2026', text: report(), url: url }).catch(function () {});
+    } else {
+      copyText(url, 'Enlace copiado');
+    }
+  });
+  $('reset').addEventListener('click', function () {
+    $('ingresos').value = 36000; $('gastos').value = 6000; $('tipo').value = '7';
+    $('situacion').value = 'ordinaria'; $('base').value = 950.98; $('meses').value = 12;
+    $('sumacuota').checked = true; $('sinrenta').checked = false;
+    render();
+  });
+
+  window.__escalc = { calc: calc, tramoFor: tramoFor, TRAMOS: TRAMOS, cuotaDe: cuotaDe };
+
+  params();
+  render();
+})();
+</script>
+<script async src="https://jwrkh0943-ctrl.github.io/ga4.js"></script>
+<script src="https://jwrkh0943-ctrl.github.io/report-share.js" data-lang="es" data-report-target="#regResult" data-cta-href="https://jwrkh0943-ctrl.github.io/es-calc/calculadora-autonomo.html" data-cta-label="Calcular mi cuota y mi neto" data-cta-note="Gratis, sin registro"></script>
+</body>
+</html>
