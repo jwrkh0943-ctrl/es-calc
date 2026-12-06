@@ -109,6 +109,8 @@
   <section class="hero">
     <span class="eyebrow"><span class="dot" aria-hidden="true"></span>IVA · presupuestos · 2026</span>
     <h1>El IVA no es tuyo. <span class="hl">El margen sí.</span></h1>
+<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100 % en tu navegador · Sin registro · Tus datos no se envían a ningún servidor</div>
+
     <p class="lede">
       Dos cuentas que se hacen mal todo el tiempo: quitar el IVA de un total (no es restar el 21 %) y poner precio a un presupuesto sin saber cuánto te queda por hora.
       Aquí tienes las dos, con el IVA a ingresar del trimestre incluido.
@@ -417,6 +419,11 @@ Margen por hora = 900 ÷ 20 h     →  45 €/hora</div>
   </p>
 </main>
 
+
+<section class="section rc-method" id="rc-method">
+  <h2>Cómo se calcula y qué no incluye</h2>
+  <p>El IVA se aplica sobre la base: <b>total = base × (1 + tipo / 100)</b> y <b>base = total ÷ (1 + tipo / 100)</b>. El IVA a ingresar del trimestre es el IVA repercutido menos el IVA soportado de las compras que declares (modelo 303), y el margen de un presupuesto es el precio sin IVA menos las horas × tu tarifa, los costes directos y la retención de IRPF indicada.</p><ul><li>Se usan los tipos generales del 21 %, 10 % y 4 %; no se aplican el recargo de equivalencia ni los regímenes de Canarias, Ceuta y Melilla.</li><li>La retención de IRPF la pones tú: es un pago a cuenta, no el impuesto final, y no se deduce de tu situación personal ni de tus gastos deducibles.</li><li>El resultado es orientativo y no sustituye la factura, el modelo 303 ni el consejo de tu asesor.</li></ul>
+</section>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-grid">
@@ -675,5 +682,7 @@ Margen por hora = 900 ÷ 20 h     →  45 €/hora</div>
 <script async src="https://rulecalc.io/ga4.js"></script>
 <script src="https://rulecalc.io/report-share.js" data-lang="es" data-embed-only="1" data-embed-height="720"></script>
 <script defer src="/usage.js" data-slug="es-calculadora-iva-margen"></script>
+
+<script src="https://rulecalc.io/url-state.js" defer></script>
 </body>
 </html>
