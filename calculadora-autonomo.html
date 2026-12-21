@@ -89,6 +89,54 @@
         "@type": "Answer",
         "text": "No. Los cálculos ocurren en tu navegador con JavaScript y las cifras no se envían a ningún servidor. Solo se carga una etiqueta de Google Analytics que registra la visita de forma anónima, sin tus importes."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Si mi tramo real es más bajo, ¿me devuelven la diferencia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Solo si la base por la que cotizaste queda por encima de la base máxima del tramo que te corresponde. Si tu base estaba entre la mínima y la máxima de ese tramo, la base provisional pasa a definitiva y no hay devolución, aunque hayas cotizado por encima de la mínima. La Tesorería no baja tu base hasta el mínimo del tramo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuánto tiempo tengo para pagar si he cotizado de menos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hasta el último día del mes siguiente al de la notificación del resultado, sin interés de demora ni recargo si pagas dentro de ese plazo. Es la regla 4.ª del artículo 308.1.c de la Ley General de la Seguridad Social. Pasado ese plazo, la deuda sigue el procedimiento general de recaudación y ahí sí aparecen recargos del 10 % o del 20 %."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cuándo devuelve la Seguridad Social la cuota de más?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "De oficio y sin intereses, antes del 30 de abril del año siguiente a aquel en que Hacienda comunica tus rendimientos a la Tesorería. No es el abril siguiente al año en que cotizaste. En la campaña del ejercicio 2024, resuelta en 2026, Hacienda comunicó los datos el 25 de noviembre de 2025 y las devoluciones se cerraron el 15 de abril de 2026."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿La cuota de autónomos cuenta para calcular el tramo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí, y por eso muchas estimaciones se quedan cortas. La cuota es un gasto deducible del IRPF, así que en tu renta ya está restada; la Seguridad Social la vuelve a sumar al rendimiento neto antes de aplicar la deducción del 7 % de gastos genéricos (3 % si eres autónomo societario). Esta calculadora hace esa suma, y puedes desactivarla para comprobar la diferencia."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Y si estoy en la tarifa plana?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Durante los 12 primeros meses la cuota reducida no se regulariza por rendimientos: puedes facturar mucho y seguir pagando 80 € más 8,56 € de MEI, 88,56 € al mes. En la prórroga de otros 12 meses sí se regulariza si tus rendimientos netos superan el salario mínimo, 17.094 € en 2026: entonces ingresas la diferencia hasta la cuota mínima de tu tramo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Se guardan mis datos en esta página?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Todo el cálculo ocurre en tu navegador con JavaScript y las cifras no se envían a ningún servidor. Solo se carga una etiqueta de Google Analytics que registra la visita de forma anónima, sin tus importes ni tu base de cotización."
+      }
     }
   ]
 }
@@ -103,7 +151,7 @@
     <nav class="nav" aria-label="Menú principal">
       <a href="index.html">Inicio</a>
       <a href="calculadora-autonomo.html" aria-current="page"><span class="nav-long">Autónomo</span><span class="nav-tiny">Autón.</span></a>
-      <a href="autonomo-cuota-real-2026.html"><span class="nav-long">Cuota real</span><span class="nav-tiny">Cuota</span></a>
+      <a href="#merged-es-calc-autonomo-cuota-real-2026-html"><span class="nav-long">Cuota real</span><span class="nav-tiny">Cuota</span></a>
       <a href="calculadora-iva-margen.html"><span class="nav-long">IVA y margen</span><span class="nav-tiny">IVA</span></a>
       <a href="verifactu-checker.html"><span class="nav-long">Verifactu</span><span class="nav-tiny">Verif.</span></a>
       <a href="aguinaldo-finiquito-mexico.html"><span class="nav-long">Aguinaldo</span><span class="nav-tiny">Aguin.</span></a>
@@ -370,6 +418,146 @@ Cuota = escala progresiva 19 % → 47 %</div>
   <p class="small" style="font-size:12.5px;color:var(--sub);max-width:75ch">
     Cifra Lab no está vinculada a la Agencia Tributaria, a la Tesorería General de la Seguridad Social ni a ningún colegio profesional. Las tablas y tipos son los publicados para 2026 y pueden cambiar; confirma tu caso con tu gestor antes de presentar una declaración.
   </p>
+
+<!-- Stage2 merge: es-calc/autonomo-cuota-real-2026.html -->
+<details class="rc-merged-src" id="merged-es-calc-autonomo-cuota-real-2026-html" style="margin:14px 0;padding:10px 14px;border:1px solid rgba(128,128,128,.3);border-radius:10px">
+<summary style="cursor:pointer;font-weight:700">Contenido integrado de la página anterior — Regularización de la cuota de autónomos 2026: ¿te devuelven o te cobran?</summary>
+<div class="rc-merged-body">
+<section class="hero">
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Cifras de 2026 · sin registro</span>
+    <h3>¿Te devuelven o te cobran? La cuota de autónomos, <span class="hl">con tus números reales</span>.</h3>
+<div class="rc-local-badge" role="note" style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:100%;margin:12px 0 0;padding:7px 13px;border:1px solid rgba(128,128,128,.35);border-radius:14px;background:rgba(128,128,128,.10);color:inherit;font-size:12.5px;line-height:1.5;font-weight:600;letter-spacing:.005em;white-space:normal">🔒 100 % en tu navegador · Sin registro · Tus datos no se envían a ningún servidor</div>
+
+    <p class="lede">
+      Todo 2026 has cotizado con una base provisional, la que elegiste en función de lo que preveías ganar.
+      Cuando Hacienda comunica lo que has ganado de verdad, la Tesorería compara esa base con la mínima y la máxima de tu tramo real:
+      o pagas la diferencia, o te devuelven, o no pasa nada. Mucha gente espera una devolución y recibe una factura.
+      Aquí ves cuál de las tres te toca, cuánto y por qué.
+    </p>
+    <div class="hero-meta">
+      <span>15 tramos RETA 2026 · Orden PJC/297/2026</span>
+      <span>Tipo 31,5 % con MEI del 0,90 %</span>
+      <span>Gastos genéricos 7 % · 3 % societario</span>
+      <span>SMI 2026: 17.094 €</span>
+    </div>
+  </section>
+<section class="section prose" id="m-es-calc-autonomo-cuota-real-2026-html-metodo">
+    <h2>Cómo se calcula, paso a paso</h2>
+    <p>Son cinco cuentas y una comparación. Este es el orden exacto que sigue la calculadora, con las reglas de 2026.</p>
+
+    <h3>1. De la facturación al rendimiento neto computable</h3>
+    <div class="formula">Rendimiento bruto = facturación sin IVA − gastos deducibles + cuota de autónomos pagada
+Rendimiento neto computable = rendimiento bruto − 7 % (o 3 % si eres societario)</div>
+    <p>La cuota se suma porque en tu declaración ya está restada como gasto: si no se sumara, el rendimiento saldría más bajo de lo que la Seguridad Social considera real. El 7 % es la deducción por gastos genéricos del artículo 308, que <em>no</em> es el 10 % de gastos de difícil justificación del IRPF: son dos deducciones distintas, con bases distintas y en declaraciones distintas.</p>
+
+    <h3>2. El promedio mensual, que no es el anual entre doce</h3>
+    <div class="formula">Promedio mensual = rendimiento neto anual × 30 ÷ días de alta regularizables</div>
+    <p>Lo fija el artículo 46 del reglamento de cotización (Real Decreto 665/2024). Con 22.320 € anuales y 365 días de alta, el promedio es 1.834,52 €, no 1.860 €: cae en el tramo 4 de la tabla general en vez del 5. Ese detalle de 25 € cambia la fila, la base mínima y la cuota. Por eso la calculadora prorratea por días y no por meses.</p>
+
+    <h3>3. Tu tramo y la horquilla de bases</h3>
+    <div class="formula">Cuota mensual = base × 31,5 %
+31,5 % = 28,30 % contingencias comunes + 1,30 % profesionales + 0,90 % cese + 0,10 % formación + 0,90 % MEI</div>
+    <p>El 31,5 % es el tipo de 2026: el único cambio respecto a 2025 es el MEI, que sube del 0,80 % al 0,90 %. Las bases mínimas de los 15 tramos no cambian y la base máxima pasa de 4.909,50 € a 5.101,20 € al mes.</p>
+
+    <h3>4. La comparación y la base definitiva</h3>
+    <div class="formula">si base media &lt; mínima del tramo → base definitiva = mínima → ingresas (mínima − tu base) × 31,5 % × meses
+si base media &gt; máxima del tramo → base definitiva = máxima → te devuelven (tu base − máxima) × 31,5 % × meses</div>
+    <p>El resultado se compara en cuotas, no en bases, y por eso la calculadora trabaja con la cuota mensual ya redondeada al céntimo: es lo que aparece en tu recibo y lo que suma la diferencia.</p>
+
+    <p class="small">Cuotas calculadas como base × 31,5 % y redondeadas al céntimo. La Tesorería redondea concepto a concepto, así que puede diferir en un céntimo por mes: en 12 meses, unos céntimos. Fuente: artículo 18 de la Orden PJC/297/2026.</p>
+  </section>
+<section class="section" id="m-es-calc-autonomo-cuota-real-2026-html-tramos">
+    <h2>Los 15 tramos de 2026</h2>
+    <p class="sub">Tabla reducida (3 tramos) y tabla general (12), con la base mínima y máxima de cada uno y la cuota que sale de multiplicarlas por el 31,5 %. La fila que te toca se marca en cuanto calculas.</p>
+    <div class="tbl-wrap">
+      <table class="srctbl" id="m-es-calc-autonomo-cuota-real-2026-html-tramoTable">
+        <thead>
+          <tr><th>Tabla y tramo</th><th>Rendimiento neto (€/mes)</th><th class="r">Base mínima</th><th class="r">Base máxima</th><th class="r">Cuota mínima</th><th class="r">Cuota máxima</th></tr>
+        </thead>
+        <tbody>
+          <tr data-key="Reducida 1"><td>Reducida 1</td><td>hasta 670</td><td class="r">653,59 €</td><td class="r">718,94 €</td><td class="r">205,88 €</td><td class="r">226,47 €</td></tr>
+          <tr data-key="Reducida 2"><td>Reducida 2</td><td>670 – 900</td><td class="r">718,95 €</td><td class="r">900,00 €</td><td class="r">226,47 €</td><td class="r">283,50 €</td></tr>
+          <tr data-key="Reducida 3"><td>Reducida 3</td><td>900 – 1.166,70</td><td class="r">849,67 €</td><td class="r">1.166,70 €</td><td class="r">267,65 €</td><td class="r">367,51 €</td></tr>
+          <tr data-key="General 1"><td>General 1</td><td>1.166,70 – 1.300</td><td class="r">950,98 €</td><td class="r">1.300,00 €</td><td class="r">299,56 €</td><td class="r">409,50 €</td></tr>
+          <tr data-key="General 2"><td>General 2</td><td>1.300 – 1.500</td><td class="r">960,78 €</td><td class="r">1.500,00 €</td><td class="r">302,65 €</td><td class="r">472,50 €</td></tr>
+          <tr data-key="General 3"><td>General 3</td><td>1.500 – 1.700</td><td class="r">960,78 €</td><td class="r">1.700,00 €</td><td class="r">302,65 €</td><td class="r">535,50 €</td></tr>
+          <tr data-key="General 4"><td>General 4</td><td>1.700 – 1.850</td><td class="r">1.143,79 €</td><td class="r">1.850,00 €</td><td class="r">360,29 €</td><td class="r">582,75 €</td></tr>
+          <tr data-key="General 5"><td>General 5</td><td>1.850 – 2.030</td><td class="r">1.209,15 €</td><td class="r">2.030,00 €</td><td class="r">380,88 €</td><td class="r">639,45 €</td></tr>
+          <tr data-key="General 6"><td>General 6</td><td>2.030 – 2.330</td><td class="r">1.274,51 €</td><td class="r">2.330,00 €</td><td class="r">401,47 €</td><td class="r">733,95 €</td></tr>
+          <tr data-key="General 7"><td>General 7</td><td>2.330 – 2.760</td><td class="r">1.356,21 €</td><td class="r">2.760,00 €</td><td class="r">427,22 €</td><td class="r">869,40 €</td></tr>
+          <tr data-key="General 8"><td>General 8</td><td>2.760 – 3.190</td><td class="r">1.437,91 €</td><td class="r">3.190,00 €</td><td class="r">452,94 €</td><td class="r">1.004,85 €</td></tr>
+          <tr data-key="General 9"><td>General 9</td><td>3.190 – 3.620</td><td class="r">1.519,61 €</td><td class="r">3.620,00 €</td><td class="r">478,68 €</td><td class="r">1.140,30 €</td></tr>
+          <tr data-key="General 10"><td>General 10</td><td>3.620 – 4.050</td><td class="r">1.601,31 €</td><td class="r">4.050,00 €</td><td class="r">504,41 €</td><td class="r">1.275,75 €</td></tr>
+          <tr data-key="General 11"><td>General 11</td><td>4.050 – 6.000</td><td class="r">1.732,03 €</td><td class="r">5.101,20 €</td><td class="r">545,59 €</td><td class="r">1.606,88 €</td></tr>
+          <tr data-key="General 12"><td>General 12</td><td>más de 6.000</td><td class="r">1.928,10 €</td><td class="r">5.101,20 €</td><td class="r">607,35 €</td><td class="r">1.606,88 €</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" style="font-size:12.5px;color:var(--sub)">Base máxima general: 5.101,20 €/mes. La cuota mínima va de 205,88 € al mes (quien gana hasta 670 € netos) a 607,35 € (más de 6.000 € netos) y la máxima, 1.606,88 €. Fuente: Orden PJC/297/2026, art. 18.1.</p>
+  </section>
+<section class="section prose" id="m-es-calc-autonomo-cuota-real-2026-html-tarifa-plana">
+    <h2>Tarifa plana: 80 € no son 88,56 €, y el primer año no se regulariza</h2>
+    <p>La cuota reducida por inicio de actividad son <strong>80 € al mes</strong> por contingencias comunes y profesionales, con cese de actividad y formación profesional exentos. Pero el MEI se cobra aparte: en 2026 es el 0,90 % de la base mínima del tramo 1 de la tabla general, 950,98 €, es decir <strong>8,56 €</strong>. El recibo real es de <strong>88,56 €</strong> y no los 88,64 € que circulan en algunas guías. Si ves otra cifra, está calculada sobre una base de otro año.</p>
+    <p>Lo que de verdad cambia el primer año no son los 80 €: es que <strong>la cuota reducida no se regulariza por rendimientos</strong> (art. 38 ter.6 del Estatuto del trabajo autónomo). Puedes facturar el triple de lo previsto y seguir pagando 88,56 € hasta el mes doce. La contrapartida es que cotizas por 950,98 € a efectos de prestaciones, así que tu baja y tu futura pensión se calculan sobre esa base, no sobre lo que ganas.</p>
+    <p>El segundo año es distinto. La prórroga de doce meses (36 si tienes una discapacidad del 33 % o más, o eres víctima de violencia de género o de terrorismo) exige pedirla antes de que acabe el primer período y declarar que prevés rendimientos por debajo del SMI: <strong>17.094 € anuales en 2026</strong> (1.221 € en 14 pagas, Real Decreto 126/2026). Si al final del año los superas, esa parte sí se regulariza aplicando las mismas reglas del artículo 308: si lo pagado queda por debajo de la cuota mínima de tu tramo, ingresas la diferencia. La calculadora lo hace eligiendo «prórroga» en el selector.</p>
+    <p>Otros tres detalles que cuestan dinero: la reducción se pierde entera si te das de baja en el RETA, solo se pierde el mes si impagas un recibo, y también pueden pedirla los socios de sociedades de capital encuadrados en el RETA, con una diferencia importante —su base mínima no puede bajar de 1.424,40 € al salir de la tarifa plana, 448,69 € de cuota—.</p>
+  </section>
+<section class="section prose" id="m-es-calc-autonomo-cuota-real-2026-html-calendario">
+    <h2>Cuándo llega, cuánto tienes y qué puedes hacer</h2>
+    <p>Los rendimientos de 2026 se declaran en la Renta de 2027. Hacienda los comunica después a la Tesorería, y la regularización se resuelve con el calendario del año siguiente. La campaña que se cerró en 2026, la del ejercicio 2024, sirve de referencia: los datos llegaron el 25 de noviembre de 2025, las notificaciones con la opción de mantener una base superior salieron entre el 7 y el 15 de enero de 2026, el plazo general para esa opción terminó el 28 de febrero y las devoluciones se cerraron el 15 de abril de 2026.</p>
+    <ul>
+      <li><strong>Si te toca pagar:</strong> hasta el último día del mes siguiente al de la notificación, sin recargo ni interés. Pasado ese plazo, la deuda entra en el procedimiento general y aparecen recargos del 10 % o del 20 %.</li>
+      <li><strong>Si te toca cobrar:</strong> la devolución es de oficio, sin intereses, antes del 30 de abril del año siguiente a aquel en que Hacienda comunicó tus rendimientos. No hay que solicitarla, pero sí tener una cuenta bancaria en vigor y las notificaciones de DEHú activas: Importass da diez días naturales para leerlas.</li>
+      <li><strong>Si quieres conservar una base alta</strong> —porque te interesa para una prestación o para la pensión— puedes renunciar a la devolución hasta el último día del mes siguiente a la notificación, con el límite de la base que tenías a 31 de diciembre de 2022.</li>
+      <li><strong>Si vas a seguir igual en 2027:</strong> cambia la base en enero o febrero para que tenga efectos el 1 de marzo. Se puede cambiar hasta seis veces al año y así la diferencia de la próxima regularización se queda cerca de cero.</li>
+    </ul>
+    <p>Las fechas de cada campaña no se copian solas al ejercicio siguiente. Cuando llegue la notificación, lo que manda es el vencimiento que figure en ella, no la fecha de un correo de aviso.</p>
+  </section>
+<section class="section prose" id="m-es-calc-autonomo-cuota-real-2026-html-errores">
+    <h2>Siete errores que salen caros en la regularización</h2>
+    <ol>
+      <li><strong>Cotizar por la mínima «por si acaso».</strong> Con 36.000 € facturados y 6.000 € de gastos, cotizar por 950,98 € deja 1.531,80 € a ingresar de golpe. La letra pequeña del tramo 1 no es una tarifa: es una previsión que se ajusta después.</li>
+      <li><strong>Creer que bajar de tramo devuelve dinero.</strong> Solo devuelven si tu base supera la máxima del tramo real. Si estaba dentro, se queda como está.</li>
+      <li><strong>No presentar la Renta.</strong> La base definitiva pasa a 1.424,40 € al mes —448,69 € de cuota— aunque hayas ganado mucho menos.</li>
+      <li><strong>Olvidar que la cuota se suma al rendimiento.</strong> Si haces la cuenta restando la cuota, te sale un tramo más bajo del que aplica la Tesorería. Aquí puedes comparar las dos versiones con la casilla de ajustes finos.</li>
+      <li><strong>Dividir el año entre doce.</strong> El promedio se calcula por días de alta (×30), y eso puede moverte una fila en la tabla.</li>
+      <li><strong>No cambiar la base cuando la facturación se dispara.</strong> Seis cambios al año, con ventanas: enero-febrero para el 1 de marzo, marzo-abril para el 1 de mayo, y así hasta noviembre-diciembre, que tiene efectos el 1 de enero siguiente.</li>
+      <li><strong>Suponer que el MEI está dentro de los 80 €.</strong> No lo está: el recibo de la tarifa plana es 88,56 €, y en la cuota ordinaria el 0,90 % del MEI ya va dentro del 31,5 %.</li>
+    </ol>
+  </section>
+<section class="section faq" id="m-es-calc-autonomo-cuota-real-2026-html-faq">
+    <h2>Preguntas frecuentes</h2>
+    <details>
+      <summary>Si mi tramo real es más bajo, ¿me devuelven la diferencia?</summary>
+      <p>Solo si la base por la que cotizaste queda por encima de la base máxima del tramo que te corresponde. Si estaba entre la mínima y la máxima de ese tramo, la base provisional pasa a definitiva y no hay devolución, aunque hayas cotizado por encima de la mínima. La Tesorería no baja tu base hasta el mínimo del tramo.</p>
+    </details>
+    <details>
+      <summary>¿Cuánto tiempo tengo para pagar si he cotizado de menos?</summary>
+      <p>Hasta el último día del mes siguiente al de la notificación, sin interés de demora ni recargo si pagas dentro de ese plazo. Es la regla 4.ª del artículo 308.1.c de la Ley General de la Seguridad Social. Fuera de plazo, la deuda sigue el procedimiento general de recaudación y ahí aparecen recargos del 10 % o del 20 %.</p>
+    </details>
+    <details>
+      <summary>¿Cuándo devuelve la Seguridad Social la cuota de más?</summary>
+      <p>De oficio y sin intereses, antes del 30 de abril del año siguiente a aquel en que Hacienda comunica tus rendimientos a la Tesorería. No es el abril siguiente al año en que cotizaste. En la campaña del ejercicio 2024, resuelta en 2026, los datos llegaron el 25 de noviembre de 2025 y las devoluciones se cerraron el 15 de abril de 2026.</p>
+    </details>
+    <details>
+      <summary>¿La cuota de autónomos cuenta para calcular el tramo?</summary>
+      <p>Sí. La cuota es un gasto deducible del IRPF, así que en tu renta ya está restada; la Seguridad Social la vuelve a sumar al rendimiento neto antes de aplicar el 7 % de gastos genéricos (3 % si eres societario). Esta calculadora hace esa suma por defecto y puedes desactivarla en los ajustes finos para ver cuánto cambia.</p>
+    </details>
+    <details>
+      <summary>¿Y si estoy en la tarifa plana?</summary>
+      <p>Durante los 12 primeros meses la cuota reducida no se regulariza por rendimientos: puedes facturar mucho y seguir pagando 88,56 € al mes. En la prórroga de otros 12 meses sí se regulariza si tus rendimientos netos superan el SMI de 2026, 17.094 €: entonces ingresas la diferencia hasta la cuota mínima de tu tramo.</p>
+    </details>
+    <details>
+      <summary>¿Puedo cambiar la base durante el año?</summary>
+      <p>Hasta seis veces al año, dentro del mínimo y el máximo que te correspondan, declarando el promedio de rendimientos que prevés. La solicitud de enero y febrero tiene efectos el 1 de marzo; la de noviembre y diciembre, el 1 de enero siguiente. Cambiar la base reduce la diferencia futura, pero no la evita: la base del año sigue siendo provisional.</p>
+    </details>
+    <details>
+      <summary>¿Se guardan mis datos en esta página?</summary>
+      <p>No. Todo el cálculo ocurre en tu navegador con JavaScript y las cifras no se envían a ningún servidor. Solo se carga una etiqueta de Google Analytics que registra la visita de forma anónima, sin tus importes ni tu base de cotización.</p>
+    </details>
+  </section>
+</div>
+</details>
 </main>
 
 <footer class="site-footer">
@@ -378,7 +566,7 @@ Cuota = escala progresiva 19 % → 47 %</div>
       <div>
         <h4>Calculadoras</h4>
         <ul>
-          <li><a href="autonomo-cuota-real-2026.html">Regularización de la cuota de autónomos</a></li>
+          <li><a href="#merged-es-calc-autonomo-cuota-real-2026-html">Regularización de la cuota de autónomos</a></li>
           <li><a href="calculadora-autonomo.html">Calculadora de autónomo (cuota + IRPF)</a></li>
           <li><a href="calculadora-iva-margen.html">Calculadora de IVA y margen</a></li>
           <li><a href="aguinaldo-finiquito-mexico.html">Aguinaldo y finiquito (México)</a></li>
